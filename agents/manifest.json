@@ -4,7 +4,15 @@
   "global_instructions": [
     "AGENTS.md",
     "docs/ESPECIFICACION_FUNCIONAL_CATALOGO_V1.0.md",
-    "docs/SEGURIDAD_PRIVACIDAD_Y_OPERACION.md"
+    "docs/SEGURIDAD_PRIVACIDAD_Y_OPERACION.md",
+    "schemas/agent-decision.schema.json",
+    "schemas/attribute-value.schema.json",
+    "schemas/product-master.schema.json",
+    "schemas/supplier-offer.schema.json",
+    "schemas/stock-observation.schema.json",
+    "schemas/price-observation.schema.json",
+    "schemas/source-evidence.schema.json",
+    "schemas/image-asset.schema.json"
   ],
   "default_mode": "READ_ONLY_DRY_RUN",
   "output_schema": "schemas/agent-decision.schema.json",
