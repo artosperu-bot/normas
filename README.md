@@ -51,7 +51,14 @@ El stock cero no elimina identidad. El nombre parecido no demuestra equivalencia
 - [Diccionario de atributos](data/attribute_dictionary_v1.json)
 - [Alias candidatos de marcas](data/brand_aliases_v1.json)
 - [Perfiles de filtros por subcategoría](data/filter_profiles_v1.json)
+- [Reglas de identidad](data/identity_rules_v1.json)
+- [Reglas de stock y precio](data/stock_price_rules_v1.json)
+- [Política de imágenes](data/image_policy_v1.json)
 - [Esquema de decisiones](schemas/agent-decision.schema.json)
+- [Esquema de atributos](schemas/attribute-value.schema.json)
+- [Esquema de producto maestro](schemas/product-master.schema.json)
+- [Esquema de oferta de distribuidor](schemas/supplier-offer.schema.json)
+- [Ejemplo de salida](examples/agent-decision-example.json)
 - [Manifiesto de agentes](agents/manifest.json)
 
 ## Skills
