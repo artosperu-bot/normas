@@ -1,0 +1,26 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"https://github.com/artosperu-bot/normas/blob/main/schemas/product-master.schema.json",
+  "title":"S-TECH Master Product",
+  "type":"object",
+  "additionalProperties":false,
+  "required":["schema_version","master_id","manufacturer_brand","manufacturer_part_number","canonical_name","taxonomy","item_type","identity_status","attributes"],
+  "properties":{
+    "schema_version":{"type":"string"},
+    "master_id":{"type":["string","integer","null"]},
+    "manufacturer_brand":{"type":"string"},
+    "brand_alias_id":{"type":["string","integer","null"]},
+    "manufacturer_part_number":{"type":"object","required":["raw","normalized"],"properties":{"raw":{"type":["string","null"]},"normalized":{"type":["string","null"]},"comparison_key":{"type":["string","null"]},"manufacturer_verified":{"type":"boolean"}},"additionalProperties":false},
+    "gtin":{"type":["string","null"],"pattern":"^[0-9]{14}$"},
+    "canonical_name":{"type":"string"},
+    "taxonomy":{"type":"object","required":["category","subcategory","status","version"],"properties":{"category":{"type":"string"},"subcategory":{"type":"string"},"item_type":{"type":"string"},"status":{"enum":["CLASIFICADO_VERIFICADO","CLASIFICADO_INFERIDO","PENDIENTE","CONFLICTO","INVALIDO"]},"version":{"type":"string"}},"additionalProperties":false},
+    "item_type":{"enum":["PRODUCTO","CONSUMIBLE","REPUESTO","BUNDLE","PACK","LICENCIA","SOFTWARE","SERVICIO","MERCHANDISING","NO_COMERCIAL"]},
+    "family_id":{"type":["string","integer","null"]},
+    "variant_signature":{"type":["string","null"]},
+    "identity_status":{"enum":["VINCULO_CONFIRMADO","CANDIDATO","REVISION_HUMANA","CONFLICTO","NUEVO_MAESTRO_PROPUESTO","SIN_IDENTIFICADOR","INACTIVO_HISTORICO"]},
+    "attributes":{"type":"array","items":{"$ref":"attribute-value.schema.json"}},
+    "evidence":{"type":"array","items":{"type":"object","required":["url","official","verified_at","supports"],"properties":{"url":{"type":"string","format":"uri"},"title":{"type":["string","null"]},"official":{"type":"boolean"},"verified_at":{"type":["string","null"],"format":"date-time"},"supports":{"type":"array","items":{"type":"string"}}},"additionalProperties":true}},
+    "created_at":{"type":["string","null"],"format":"date-time"},
+    "updated_at":{"type":["string","null"],"format":"date-time"}
+  }
+}
