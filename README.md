@@ -1,36 +1,71 @@
 # Normas del catálogo maestro S-TECH
 
-Repositorio normativo para definir cómo los agentes y Skills identifican, clasifican, enriquecen y auditan los productos de los distribuidores de S-TECH.
+Repositorio normativo central para los agentes, Skills y procesos de catálogo y abastecimiento de S-TECH.
 
-**Estado:** borrador de diseño v0.1.  
-**Fecha de línea base:** 15-12-2026.  
-**Producción:** no autorizada por estos documentos.
+**Versión documental:** 1.0-draft  
+**Línea base de datos:** DB_DISTRIBUIDORES en PC020, consulta de solo lectura del 15-12-2026.  
+**Estado operativo:** SOLO LECTURA / DRY-RUN. No se autorizan cambios en producción.
 
 ## Alcance
 
-El catálogo de abastecimiento considera exclusivamente los distribuidores conectados:
-
+Solo los distribuidores conectados:
 - Deltron
 - Compudiskett
 - Intcomex
 - Ingram
 - Igarashi
 
-No mezclar estos datos con publicaciones de marketplaces, canales de venta ni el inventario propio del ERP. Esas fuentes pueden tener procesos separados, pero no forman parte de este catálogo de ofertas mayoristas.
+No mezclar marketplaces, canales de venta, inventario propio del ERP, facturación ni precios finales de la tienda.
 
 ## Principio central
 
-**Un producto maestro representa una variante comercial exacta. Cada distribuidor mantiene su propia oferta vinculada al producto maestro.**
+**Un producto maestro representa una variante comercial exacta. Cada distribuidor conserva su oferta y sus códigos. Precio, stock, ubicación, evidencia e imágenes son dimensiones separadas y trazables.**
 
-Producto, oferta, precio y stock son entidades distintas. El stock cero no elimina la identidad del producto.
+El stock cero no elimina identidad. El nombre parecido no demuestra equivalencia. La falta de evidencia no se interpreta como coincidencia.
 
-## Documentos
+## Lectura obligatoria para agentes
 
-- [AGENTS.md](AGENTS.md): instrucciones obligatorias para agentes.
-- [Propuesta de catálogo maestro v0.1](docs/PROPUESTA_CATALOGO_MAESTRO_V0.1.md): modelo, identidad, variantes, taxonomía y flujo.
-- [Auditoría de la base de datos](docs/AUDITORIA_DB_2026-12-15.md): fotografía de los datos consultados en PC020.
-- [Skills previstas](skills/README.md): responsabilidades que se convertirán en Skills.
+1. [AGENTS.md](AGENTS.md)
+2. [Especificación funcional integral](docs/ESPECIFICACION_FUNCIONAL_CATALOGO_V1.0.md)
+3. [Modelo actual y brechas](docs/ARQUITECTURA_DATOS_ACTUAL_Y_BRECHAS.md)
+4. [Seguridad, privacidad y operación](docs/SEGURIDAD_PRIVACIDAD_Y_OPERACION.md)
+5. Skill especializada indicada en [agents/manifest.json](agents/manifest.json)
 
-## Regla de cambios
+## Documentación normativa
 
-Los documentos de este repositorio son la norma. Los agentes pueden proponer cambios, pero no modificar la base de datos ni publicar cambios comerciales por iniciativa propia. Toda escritura requiere diseño aprobado, pruebas en réplica/staging y autorización expresa.
+- [Identidad, variantes y duplicados](docs/IDENTIDAD_VARIANTES_Y_DUPLICADOS.md)
+- [Taxonomía y atributos v1.0](docs/TAXONOMIA_Y_ATRIBUTOS_V1.0.md)
+- [Ofertas, stock, precios y abastecimiento](docs/OFERTAS_STOCK_PRECIOS_Y_ABASTECIMIENTO.md)
+- [Fuentes, evidencia, imágenes y SEO](docs/FUENTES_EVIDENCIA_IMAGENES_Y_SEO.md)
+- [Arquitectura de agentes y Skills](docs/ARQUITECTURA_AGENTES_SKILLS.md)
+- [QA, gobernanza y plan](docs/QA_GOBERNANZA_Y_PLAN.md)
+- [Auditoría DB 15-12-2026](docs/AUDITORIA_DB_2026-12-15.md)
+
+## Contratos para agentes
+
+- [Taxonomía JSON](data/taxonomy_v1.json)
+- [Mapeo de categorías de origen](data/source_category_map_v1.json)
+- [Diccionario de atributos](data/attribute_dictionary_v1.json)
+- [Alias candidatos de marcas](data/brand_aliases_v1.json)
+- [Esquema de decisiones](schemas/agent-decision.schema.json)
+- [Manifiesto de agentes](agents/manifest.json)
+
+## Skills
+
+- catalog-orchestrator
+- product-identity
+- variant-validation
+- category-taxonomy
+- manufacturer-research
+- technical-specs
+- official-images
+- stock-price-integrity
+- catalog-qa
+
+Ver [skills/README.md](skills/README.md).
+
+## Seguridad y cambios
+
+Los documentos del repositorio definen reglas; no activan automáticamente agentes. Cada runtime debe cargar AGENTS.md y su SKILL.md. Toda ejecución inicial es dry-run. Cualquier escritura requiere diseño físico, réplica/staging, pruebas, respaldo, plan de reversión y autorización expresa.
+
+Los cambios de normas deben versionarse, explicar impacto y actualizar contratos y pruebas.
