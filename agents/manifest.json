@@ -1,9 +1,10 @@
 {
-  "manifest_version": "1.2",
+  "manifest_version": "1.3",
   "mode": "RESEARCH_ONLY",
   "global_instructions": [
     "AGENTS.md",
-    "docs/INVESTIGACION_LIGERA_V1.1.md"
+    "docs/INVESTIGACION_LIGERA_V1.1.md",
+    "docs/CONTRATO_SQL_ORCA_V1.3.md"
   ],
   "external_input": {
     "filename": "STECH_Marcas_Activas_Fuentes.xlsx",
@@ -53,5 +54,12 @@
     "verification_patch_schema": "schemas/verification-patch.schema.json",
     "max_routes_default": 3,
     "max_transient_retry_per_route": 1
+  },
+  "sql_orca": {
+    "contract": "docs/CONTRATO_SQL_ORCA_V1.3.md",
+    "agent_direct_sql": false,
+    "production_writes": false,
+    "initial_output": "local_json_staging",
+    "runtime_status": "integration_pending"
   }
 }
