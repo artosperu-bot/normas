@@ -1,17 +1,3 @@
-# Registro de agentes S-TECH
+# Agentes activos v1.1
 
-El manifiesto agents/manifest.json define los roles previstos y la Skill que debe cargar cada uno.
-
-## Requisito de activación
-
-El repositorio no activa agentes por sí solo. Cada entorno de ejecución debe tener acceso a este repositorio y cargar:
-1. AGENTS.md;
-2. la especificación funcional;
-3. la norma de dominio;
-4. el SKILL.md asignado en manifest.json.
-
-Antes de automatizar, probar que cada agente puede leer las normas, devolver el contrato schemas/agent-decision.schema.json y respetar dry-run.
-
-## Regla de ejecución
-
-Todos los roles se mantienen en solo lectura/dry-run hasta que el usuario apruebe un plan específico. El coordinador no puede elevar permisos por su cuenta.
+Solo dos roles: investigador principal y verificador puntual opcional. Consultar manifest.json. Los demás roles anteriores no se activan. El runtime debe recibir el Excel de fuentes y los productos concretos; cargar las normas vigentes y devolver un resultado único. La existencia de archivos en GitHub no activa agentes automáticamente.
