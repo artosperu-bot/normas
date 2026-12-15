@@ -28,9 +28,14 @@ Estados: CLASIFICADO_VERIFICADO, CLASIFICADO_INFERIDO, PENDIENTE, CONFLICTO, INV
 - Mini PC / barebone
 - Workstation
 - Thin client
-- Servidor
-- Tablet (si se decide mantenerla aquí; en navegación puede pertenecer a móviles, pero debe existir un solo código canónico)
 - Computadora industrial / embebida
+
+### SERVIDORES Y DATACENTER
+- Servidores rack, torre y blade
+- Storage arrays / SAN / NAS empresarial
+- Racks y gabinetes de datacenter
+- HBA y controladoras
+- Accesorios específicos de datacenter
 
 ### COMPONENTES
 - Procesadores
