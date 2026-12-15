@@ -1,0 +1,25 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"https://github.com/artosperu-bot/normas/blob/main/schemas/price-observation.schema.json",
+  "title":"S-TECH Price Observation",
+  "type":"object",
+  "additionalProperties":false,
+  "required":["provider","source_record_id","observed_at","price_type","currency","captured_amount","status"],
+  "properties":{
+    "provider":{"enum":["DELTRON","COMPUDISKETT","INTCOMEX","INGRAM","IGARASHI"]},
+    "source_record_id":{"type":["string","integer"]},
+    "observed_at":{"type":"string","format":"date-time"},
+    "price_type":{"type":"string"},
+    "currency":{"type":"string","pattern":"^[A-Z]{3}$"},
+    "captured_amount":{"type":["number","null"],"minimum":0},
+    "includes_tax":{"type":["boolean","null"]},
+    "tax_rate":{"type":["number","null"],"minimum":0},
+    "net_amount":{"type":["number","null"],"minimum":0},
+    "tax_amount":{"type":["number","null"],"minimum":0},
+    "gross_amount":{"type":["number","null"],"minimum":0},
+    "status":{"enum":["NETO_CONFIRMADO","BRUTO_CONFIRMADO","NETO_INFERIDO_CON_REGLA","IGV_PENDIENTE","MONEDA_NO_COMPATIBLE","SIN_PRECIO","PRECIO_INVALIDO","DESACTUALIZADO"]},
+    "source_system":{"type":"string"},
+    "last_valid_observation_at":{"type":["string","null"],"format":"date-time"},
+    "notes":{"type":["string","null"]}
+  }
+}
