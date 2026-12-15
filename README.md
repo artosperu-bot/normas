@@ -17,3 +17,6 @@ No corresponde a estos agentes homologar ofertas, administrar maestros, clasific
 
 ## Orquestación v1.2
 [Reglas de asignación](docs/ORQUESTACION_V1.2.md) · [Lógica de referencia](orchestration/reference.mjs) · [Pruebas reproducibles](tests/orchestration.test.mjs) · [Salida del verificador](schemas/verification-patch.schema.json). Ejecutar `node tests/orchestration.test.mjs`. El runtime de S-TECH debe integrar el control atómico de tareas; no está desplegado por estos archivos.
+
+## Integración SQL y Orca v1.3
+[Contrato de lectura, preparación de tareas y staging](docs/CONTRATO_SQL_ORCA_V1.3.md). Dos roles únicamente; el adaptador SQL autorizado prepara tareas y el sistema guarda resultados validados. Pendiente integrar y probar runtime; no autoriza cambios de producción.
