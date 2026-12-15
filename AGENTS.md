@@ -22,3 +22,6 @@ Leer docs/CONTRATO_SQL_ORCA_V1.3.md antes de aceptar tareas. Orca recibe solo ta
 
 ## Método de extracción Lenovo
 Para Lenovo, leer docs/METODOS_EXTRACCION_LENOVO_PSREF.md. El sistema consulta banco local primero y entrega datos existentes al agente; PSREF MTM/Excel por familia y galería oficial solo para campos faltantes. No repetir capturas ni descargar duplicados. Conservar parciales para reanudación; no homologar bundles o fotos sin evidencia.
+
+## Extracción por lotes y variantes regionales v1.4
+Leer docs/EXTRACCION_POR_FAMILIA_Y_VARIANTES.md. Agrupar por familia y reutilizar fuentes, atributos comunes demostrados e imágenes por hash; conservar PN y GTIN regionales exactos. El alcance de evidencia manda, no el parecido. Guardar cada parcial y continuar; una falla individual no detiene el lote.
