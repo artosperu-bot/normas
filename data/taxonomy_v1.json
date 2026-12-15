@@ -11,29 +11,339 @@
     "family_is_not_variant": true
   },
   "categories": [
-    {"code":"COMPUTADORAS","name":"Computadoras","subcategories":["LAPTOP_NOTEBOOK","DESKTOP_TORRE","ALL_IN_ONE","MINI_PC_BAREBONE","WORKSTATION","THIN_CLIENT","SERVIDOR","COMPUTACION_INDUSTRIAL"]},
-    {"code":"COMPONENTES","name":"Componentes","subcategories":["PROCESADOR","PLACA_MADRE","MEMORIA_RAM","TARJETA_GRAFICA","FUENTE_PODER","GABINETE_CASE","REFRIGERACION","TARJETA_EXPANSION","CONTROLADORA","COMPONENTE_SERVIDOR"]},
-    {"code":"ALMACENAMIENTO","name":"Almacenamiento","subcategories":["SSD_SATA_INTERNO","SSD_NVME_INTERNO","SSD_EXTERNO","HDD_INTERNO","HDD_EXTERNO","USB_FLASH","SD_MICROSD","UNIDAD_OPTICA_MEDIO","NAS_EMPRESARIAL","CINTA_RESPALDO"]},
-    {"code":"IMPRESION_DIGITALIZACION","name":"Impresión y digitalización","subcategories":["IMPRESORA_INKJET","IMPRESORA_LASER","IMPRESORA_MATRICIAL","IMPRESORA_TERMICA","IMPRESORA_ETIQUETAS","MULTIFUNCIONAL","ESCANER","PLOTTER","FOTOCOPIADORA","ACCESORIO_IMPRESION"]},
-    {"code":"CONSUMIBLES","name":"Consumibles","subcategories":["TINTA_BOTELLA","CARTUCHO_INKJET","TONER","TAMBOR_UNIDAD_IMAGEN","CINTA_RIBBON","PAPEL_ETIQUETA","MEDIO_IMPRESION","KIT_MANTENIMIENTO"]},
-    {"code":"MONITORES_PANTALLAS","name":"Monitores y pantallas","subcategories":["MONITOR","MONITOR_PROFESIONAL","PANTALLA_INTERACTIVA","DIGITAL_SIGNAGE_LFD","TELEVISOR","PANTALLA_TACTIL","ACCESORIO_PANTALLA"]},
-    {"code":"PROYECCION","name":"Proyección","subcategories":["PROYECTOR","PANTALLA_PROYECCION","LAMPARA_FUENTE_LUZ","SOPORTE_PROYECCION","ACCESORIO_PROYECCION"]},
-    {"code":"REDES_COMUNICACIONES","name":"Redes y comunicaciones","subcategories":["ROUTER","SWITCH","ACCESS_POINT","ADAPTADOR_RED_NIC","FIREWALL_SEGURIDAD_RED","MODEM_GATEWAY","TRANSCEPTOR_MODULO_OPTICO","ANTENA","CABLEADO_COBRE","FIBRA_OPTICA","RACK_GABINETE_RED","HUB_CONTROLADORA","TELEFONIA_COMUNICACIONES"]},
-    {"code":"AUDIO_VIDEO","name":"Audio y video","subcategories":["HEADSET_AUDIFONO","MICROFONO","PARLANTE_ALTAVOZ","BARRA_SONIDO","WEBCAM","CAMARA_CONFERENCIA","SISTEMA_VIDEOCONFERENCIA","CAPTURADORA_AV","REPRODUCTOR_EQUIPO_VIDEO"]},
-    {"code":"SEGURIDAD_ELECTRONICA","name":"Seguridad electrónica","subcategories":["CAMARA_IP","CAMARA_ANALOGICA","DVR","NVR","KIT_CCTV","CONTROL_ACCESO","LECTOR_TERMINAL","ALARMA_INTRUSION","SENSOR","INTERCOMUNICADOR","DETECCION_INCENDIO","ACCESORIO_SEGURIDAD"]},
-    {"code":"ENERGIA","name":"Energía","subcategories":["UPS_OFFLINE","UPS_LINE_INTERACTIVE","UPS_ONLINE","ESTABILIZADOR_AVR","PROTECTOR_TENSION","PDU","BATERIA","POWER_BANK","FUENTE_ADAPTADOR_ENERGIA","INVERSOR_RESPALDO"]},
-    {"code":"MOVILES_WEARABLES","name":"Dispositivos móviles y wearables","subcategories":["SMARTPHONE","CELULAR_BASICO","TABLET","SMARTWATCH","TRACKER","ACCESORIO_MOVIL"]},
-    {"code":"PERIFERICOS_ACCESORIOS","name":"Periféricos y accesorios","subcategories":["TECLADO","MOUSE","COMBO_TECLADO_MOUSE","DOCK_DOCKING","HUB","CABLE_ADAPTADOR","CARGADOR","MOCHILA_MALETIN","FUNDA_PROTECTOR","BASE_SOPORTE","MOUSEPAD","ACCESORIO_CONECTIVIDAD"]},
-    {"code":"SOFTWARE_LICENCIAS","name":"Software y licencias","subcategories":["SISTEMA_OPERATIVO","OFIMATICA_PRODUCTIVIDAD","SEGURIDAD_ANTIVIRUS","SOFTWARE_EMPRESARIAL","LICENCIA_PERPETUA","SUSCRIPCION","LICENCIA_USUARIO_DISPOSITIVO","SERVICIO_CLOUD"]},
-    {"code":"SERVICIOS","name":"Servicios","subcategories":["GARANTIA_EXTENDIDA","SOPORTE_TECNICO","MANTENIMIENTO","INSTALACION","IMPLEMENTACION","CONSULTORIA","SUSCRIPCION_SOPORTE"]},
-    {"code":"PUNTOS_VENTA","name":"Puntos de venta","subcategories":["TERMINAL_POS","IMPRESORA_RECIBOS","LECTOR_CODIGO_BARRAS","CAJON_DINERO","LECTOR_TARJETAS","BALANZA","IMPRESORA_FISCAL","ACCESORIO_POS"]},
-    {"code":"REPUESTOS","name":"Repuestos","subcategories":["COMPONENTE_INTERNO","BATERIA_REEMPLAZO","PANTALLA_PANEL","TECLADO_REPUESTO","FUENTE_CARGADOR_ESPECIFICO","RODILLO_CABEZAL_KIT","REPUESTO_IMPRESORA","PIEZA_SERVIDOR","REPUESTO_SEGURIDAD"]},
-    {"code":"MUEBLES_OFICINA","name":"Muebles y oficina","subcategories":["SILLA","ESCRITORIO","MUEBLE_ALMACENAMIENTO","SOPORTE_OFICINA","ORGANIZACION_OFICINA"]},
-    {"code":"GAMING","name":"Gaming","subcategories":["CONSOLA","CONTROL_MANDO","VIDEOJUEGO","ACCESORIO_CONSOLA","SILLA_GAMING"]},
-    {"code":"ELECTRODOMESTICOS_VARIOS","name":"Electrodomésticos y equipos varios","subcategories":["EQUIPO_DOMESTICO","ACCESORIO_ELECTRODOMESTICO"]},
-    {"code":"MERCHANDISING","name":"Merchandising","subcategories":["MATERIAL_PROMOCIONAL","REGALO_EMPRESARIAL","ARTICULO_MARCA"]},
-    {"code":"PENDIENTE","name":"Pendiente de clasificación","subcategories":["SIN_CATEGORIA","DATOS_INVALIDOS","CLASIFICACION_AMBIGUA"]}
+    {
+      "code": "COMPUTADORAS",
+      "name": "Computadoras",
+      "subcategories": [
+        "LAPTOP_NOTEBOOK",
+        "DESKTOP_TORRE",
+        "ALL_IN_ONE",
+        "MINI_PC_BAREBONE",
+        "WORKSTATION",
+        "THIN_CLIENT",
+        "COMPUTACION_INDUSTRIAL"
+      ]
+    },
+    {
+      "code": "SERVIDORES_DATACENTER",
+      "name": "Servidores y datacenter",
+      "subcategories": [
+        "SERVIDOR_RACK",
+        "SERVIDOR_TORRE",
+        "SERVIDOR_BLADE",
+        "STORAGE_ARRAY",
+        "SAN_NAS_EMPRESARIAL",
+        "RACK_GABINETE_DATACENTER",
+        "HBA_CONTROLADORA",
+        "ACCESORIO_DATACENTER"
+      ]
+    },
+    {
+      "code": "COMPONENTES",
+      "name": "Componentes",
+      "subcategories": [
+        "PROCESADOR",
+        "PLACA_MADRE",
+        "MEMORIA_RAM",
+        "TARJETA_GRAFICA",
+        "FUENTE_PODER",
+        "GABINETE_CASE",
+        "REFRIGERACION",
+        "TARJETA_EXPANSION",
+        "CONTROLADORA",
+        "COMPONENTE_SERVIDOR"
+      ]
+    },
+    {
+      "code": "ALMACENAMIENTO",
+      "name": "Almacenamiento",
+      "subcategories": [
+        "SSD_SATA_INTERNO",
+        "SSD_NVME_INTERNO",
+        "SSD_EXTERNO",
+        "HDD_INTERNO",
+        "HDD_EXTERNO",
+        "USB_FLASH",
+        "SD_MICROSD",
+        "UNIDAD_OPTICA_MEDIO",
+        "NAS_EMPRESARIAL",
+        "CINTA_RESPALDO"
+      ]
+    },
+    {
+      "code": "IMPRESION_DIGITALIZACION",
+      "name": "Impresión y digitalización",
+      "subcategories": [
+        "IMPRESORA_INKJET",
+        "IMPRESORA_LASER",
+        "IMPRESORA_MATRICIAL",
+        "IMPRESORA_TERMICA",
+        "IMPRESORA_ETIQUETAS",
+        "MULTIFUNCIONAL",
+        "ESCANER",
+        "PLOTTER",
+        "FOTOCOPIADORA",
+        "ACCESORIO_IMPRESION"
+      ]
+    },
+    {
+      "code": "CONSUMIBLES",
+      "name": "Consumibles",
+      "subcategories": [
+        "TINTA_BOTELLA",
+        "CARTUCHO_INKJET",
+        "TONER",
+        "TAMBOR_UNIDAD_IMAGEN",
+        "CINTA_RIBBON",
+        "PAPEL_ETIQUETA",
+        "MEDIO_IMPRESION",
+        "KIT_MANTENIMIENTO"
+      ]
+    },
+    {
+      "code": "MONITORES_PANTALLAS",
+      "name": "Monitores y pantallas",
+      "subcategories": [
+        "MONITOR",
+        "MONITOR_PROFESIONAL",
+        "PANTALLA_INTERACTIVA",
+        "DIGITAL_SIGNAGE_LFD",
+        "TELEVISOR",
+        "PANTALLA_TACTIL",
+        "ACCESORIO_PANTALLA"
+      ]
+    },
+    {
+      "code": "PROYECCION",
+      "name": "Proyección",
+      "subcategories": [
+        "PROYECTOR",
+        "PANTALLA_PROYECCION",
+        "LAMPARA_FUENTE_LUZ",
+        "SOPORTE_PROYECCION",
+        "ACCESORIO_PROYECCION"
+      ]
+    },
+    {
+      "code": "REDES_COMUNICACIONES",
+      "name": "Redes y comunicaciones",
+      "subcategories": [
+        "ROUTER",
+        "SWITCH",
+        "ACCESS_POINT",
+        "ADAPTADOR_RED_NIC",
+        "FIREWALL_SEGURIDAD_RED",
+        "MODEM_GATEWAY",
+        "TRANSCEPTOR_MODULO_OPTICO",
+        "ANTENA",
+        "CABLEADO_COBRE",
+        "FIBRA_OPTICA",
+        "RACK_GABINETE_RED",
+        "HUB_CONTROLADORA",
+        "TELEFONIA_COMUNICACIONES"
+      ]
+    },
+    {
+      "code": "AUDIO_VIDEO",
+      "name": "Audio y video",
+      "subcategories": [
+        "HEADSET_AUDIFONO",
+        "MICROFONO",
+        "PARLANTE_ALTAVOZ",
+        "BARRA_SONIDO",
+        "WEBCAM",
+        "CAMARA_CONFERENCIA",
+        "SISTEMA_VIDEOCONFERENCIA",
+        "CAPTURADORA_AV",
+        "REPRODUCTOR_EQUIPO_VIDEO"
+      ]
+    },
+    {
+      "code": "SEGURIDAD_ELECTRONICA",
+      "name": "Seguridad electrónica",
+      "subcategories": [
+        "CAMARA_IP",
+        "CAMARA_ANALOGICA",
+        "DVR",
+        "NVR",
+        "KIT_CCTV",
+        "CONTROL_ACCESO",
+        "LECTOR_TERMINAL",
+        "ALARMA_INTRUSION",
+        "SENSOR",
+        "INTERCOMUNICADOR",
+        "DETECCION_INCENDIO",
+        "ACCESORIO_SEGURIDAD"
+      ]
+    },
+    {
+      "code": "ENERGIA",
+      "name": "Energía",
+      "subcategories": [
+        "UPS_OFFLINE",
+        "UPS_LINE_INTERACTIVE",
+        "UPS_ONLINE",
+        "ESTABILIZADOR_AVR",
+        "PROTECTOR_TENSION",
+        "PDU",
+        "BATERIA",
+        "POWER_BANK",
+        "FUENTE_ADAPTADOR_ENERGIA",
+        "INVERSOR_RESPALDO"
+      ]
+    },
+    {
+      "code": "MOVILES_WEARABLES",
+      "name": "Dispositivos móviles y wearables",
+      "subcategories": [
+        "SMARTPHONE",
+        "CELULAR_BASICO",
+        "TABLET",
+        "SMARTWATCH",
+        "TRACKER",
+        "ACCESORIO_MOVIL"
+      ]
+    },
+    {
+      "code": "PERIFERICOS_ACCESORIOS",
+      "name": "Periféricos y accesorios",
+      "subcategories": [
+        "TECLADO",
+        "MOUSE",
+        "COMBO_TECLADO_MOUSE",
+        "DOCK_DOCKING",
+        "HUB",
+        "CABLE_ADAPTADOR",
+        "CARGADOR",
+        "MOCHILA_MALETIN",
+        "FUNDA_PROTECTOR",
+        "BASE_SOPORTE",
+        "MOUSEPAD",
+        "ACCESORIO_CONECTIVIDAD"
+      ]
+    },
+    {
+      "code": "SOFTWARE_LICENCIAS",
+      "name": "Software y licencias",
+      "subcategories": [
+        "SISTEMA_OPERATIVO",
+        "OFIMATICA_PRODUCTIVIDAD",
+        "SEGURIDAD_ANTIVIRUS",
+        "SOFTWARE_EMPRESARIAL",
+        "LICENCIA_PERPETUA",
+        "SUSCRIPCION",
+        "LICENCIA_USUARIO_DISPOSITIVO",
+        "SERVICIO_CLOUD"
+      ]
+    },
+    {
+      "code": "SERVICIOS",
+      "name": "Servicios",
+      "subcategories": [
+        "GARANTIA_EXTENDIDA",
+        "SOPORTE_TECNICO",
+        "MANTENIMIENTO",
+        "INSTALACION",
+        "IMPLEMENTACION",
+        "CONSULTORIA",
+        "SUSCRIPCION_SOPORTE"
+      ]
+    },
+    {
+      "code": "PUNTOS_VENTA",
+      "name": "Puntos de venta",
+      "subcategories": [
+        "TERMINAL_POS",
+        "IMPRESORA_RECIBOS",
+        "LECTOR_CODIGO_BARRAS",
+        "CAJON_DINERO",
+        "LECTOR_TARJETAS",
+        "BALANZA",
+        "IMPRESORA_FISCAL",
+        "ACCESORIO_POS"
+      ]
+    },
+    {
+      "code": "REPUESTOS",
+      "name": "Repuestos",
+      "subcategories": [
+        "COMPONENTE_INTERNO",
+        "BATERIA_REEMPLAZO",
+        "PANTALLA_PANEL",
+        "TECLADO_REPUESTO",
+        "FUENTE_CARGADOR_ESPECIFICO",
+        "RODILLO_CABEZAL_KIT",
+        "REPUESTO_IMPRESORA",
+        "PIEZA_SERVIDOR",
+        "REPUESTO_SEGURIDAD"
+      ]
+    },
+    {
+      "code": "MUEBLES_OFICINA",
+      "name": "Muebles y oficina",
+      "subcategories": [
+        "SILLA",
+        "ESCRITORIO",
+        "MUEBLE_ALMACENAMIENTO",
+        "SOPORTE_OFICINA",
+        "ORGANIZACION_OFICINA"
+      ]
+    },
+    {
+      "code": "GAMING",
+      "name": "Gaming",
+      "subcategories": [
+        "CONSOLA",
+        "CONTROL_MANDO",
+        "VIDEOJUEGO",
+        "ACCESORIO_CONSOLA",
+        "SILLA_GAMING"
+      ]
+    },
+    {
+      "code": "ELECTRODOMESTICOS_VARIOS",
+      "name": "Electrodomésticos y equipos varios",
+      "subcategories": [
+        "EQUIPO_DOMESTICO",
+        "ACCESORIO_ELECTRODOMESTICO"
+      ]
+    },
+    {
+      "code": "MERCHANDISING",
+      "name": "Merchandising",
+      "subcategories": [
+        "MATERIAL_PROMOCIONAL",
+        "REGALO_EMPRESARIAL",
+        "ARTICULO_MARCA"
+      ]
+    },
+    {
+      "code": "PENDIENTE",
+      "name": "Pendiente de clasificación",
+      "subcategories": [
+        "SIN_CATEGORIA",
+        "DATOS_INVALIDOS",
+        "CLASIFICACION_AMBIGUA"
+      ]
+    }
   ],
-  "item_types": ["PRODUCTO","CONSUMIBLE","REPUESTO","BUNDLE","PACK","LICENCIA","SOFTWARE","SERVICIO","MERCHANDISING","NO_COMERCIAL"],
-  "classification_statuses": ["CLASIFICADO_VERIFICADO","CLASIFICADO_INFERIDO","PENDIENTE","CONFLICTO","INVALIDO"]
+  "item_types": [
+    "PRODUCTO",
+    "CONSUMIBLE",
+    "REPUESTO",
+    "BUNDLE",
+    "PACK",
+    "LICENCIA",
+    "SOFTWARE",
+    "SERVICIO",
+    "MERCHANDISING",
+    "NO_COMERCIAL"
+  ],
+  "classification_statuses": [
+    "CLASIFICADO_VERIFICADO",
+    "CLASIFICADO_INFERIDO",
+    "PENDIENTE",
+    "CONFLICTO",
+    "INVALIDO"
+  ]
 }
