@@ -141,7 +141,7 @@ Actualizar conteos, categorías, marcas, identificadores, duplicados, fuentes, i
 Validar árbol, tipos de artículo, alias de categorías y matriz de atributos.
 
 ### Fase 3 — identidad
-Ejecutar matching en seco para las 13,472 ofertas. Generar candidatos y conflictos, sin vincular.
+Ejecutar matching en seco para las 13,476 ofertas. Generar candidatos y conflictos, sin vincular.
 
 ### Fase 4 — normalización técnica
 Extraer atributos y fuentes. Separar datos de stock, UI y PII.
