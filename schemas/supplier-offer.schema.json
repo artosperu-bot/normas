@@ -1,0 +1,47 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"https://github.com/artosperu-bot/normas/blob/main/schemas/supplier-offer.schema.json",
+  "title":"S-TECH Supplier Offer",
+  "type":"object",
+  "additionalProperties":false,
+  "required":["provider","source_record_id","external_code","raw","offer_status"],
+  "properties":{
+    "provider":{"enum":["DELTRON","COMPUDISKETT","INTCOMEX","INGRAM","IGARASHI"]},
+    "source_record_id":{"type":["string","integer"]},
+    "external_code":{"type":"string","minLength":1},
+    "product_master_id":{"type":["string","integer","null"]},
+    "raw":{
+      "type":"object",
+      "required":["brand","part_number","name","category","subcategory"],
+      "properties":{
+        "brand":{"type":["string","null"]},
+        "part_number":{"type":["string","null"]},
+        "ean":{"type":["string","null"]},
+        "upc":{"type":["string","null"]},
+        "mini_code":{"type":["string","null"]},
+        "name":{"type":["string","null"]},
+        "category":{"type":["string","null"]},
+        "subcategory":{"type":["string","null"]}
+      },
+      "additionalProperties":true
+    },
+    "normalized":{
+      "type":"object",
+      "properties":{
+        "brand":{"type":["string","null"]},
+        "part_number":{"type":["string","null"]},
+        "gtin":{"type":["string","null"]},
+        "category":{"type":["string","null"]},
+        "subcategory":{"type":["string","null"]}
+      },
+      "additionalProperties":false
+    },
+    "identity_status":{"type":["string","null"]},
+    "offer_status":{"enum":["ACTIVE","NO_STOCK","NOT_OBSERVED","INCOMPLETE","ERROR","INACTIVE","HISTORICAL"]},
+    "first_observed_at":{"type":["string","null"],"format":"date-time"},
+    "last_observed_at":{"type":["string","null"],"format":"date-time"},
+    "stock_observation":{"type":["object","null"],"additionalProperties":true},
+    "price_observation":{"type":["object","null"],"additionalProperties":true},
+    "duplicate_status":{"enum":["UNREVIEWED","UNIQUE","DUPLICATE_PENDING","DISTINCT_OFFERS","RESOLVED"],"default":"UNREVIEWED"}
+  }
+}
