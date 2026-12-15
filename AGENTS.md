@@ -19,3 +19,6 @@ El sistema orquestador (no un agente extra) aplica docs/ORQUESTACION_V1.2.md y o
 
 ## Contrato SQL y Orca v1.3 (obligatorio)
 Leer docs/CONTRATO_SQL_ORCA_V1.3.md antes de aceptar tareas. Orca recibe solo tareas JSON sanitizadas preparadas por el sistema SQL; no consultar directamente BD ni decidir elegibilidad. Investigar campos pendientes con evidencia existente y Excel autorizado. Entregar a staging local, sin escritura SQL, publicación ni cambios comerciales. El sistema valida y fusiona por variante/revisión. No reutilizar cola SEO de publicación.
+
+## Método de extracción Lenovo
+Para Lenovo, leer docs/METODOS_EXTRACCION_LENOVO_PSREF.md. El sistema consulta banco local primero y entrega datos existentes al agente; PSREF MTM/Excel por familia y galería oficial solo para campos faltantes. No repetir capturas ni descargar duplicados. Conservar parciales para reanudación; no homologar bundles o fotos sin evidencia.
