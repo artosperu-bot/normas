@@ -160,13 +160,6 @@
     },
     {
       "source": [
-        "SERVIDORES"
-      ],
-      "candidate": "COMPUTADORAS",
-      "rule": "Subcategoria SERVIDOR."
-    },
-    {
-      "source": [
         "SOFTWARE",
         "Software"
       ],
@@ -248,13 +241,6 @@
     },
     {
       "source": [
-        "SERVIDORES"
-      ],
-      "candidate": "SERVIDORES_DATACENTER",
-      "rule": "Subcategorías de servidor, almacenamiento empresarial, racks y datacenter."
-    },
-    {
-      "source": [
         "Cámaras & Videocámaras"
       ],
       "candidate": "PENDIENTE",
@@ -271,6 +257,20 @@
         "REGALOS DE IMP"
       ],
       "candidate": "MERCHANDISING"
+    },
+    {
+      "source": [
+        "SERVIDORES"
+      ],
+      "candidate": "SERVIDORES_DATACENTER",
+      "rule": "Subcategorías de servidor, almacenamiento empresarial, racks y datacenter."
+    },
+    {
+      "source": [
+        "Memorias"
+      ],
+      "candidate": "PENDIENTE",
+      "rule": "RAM -> COMPONENTES; USB/SD -> ALMACENAMIENTO."
     }
   ]
 }
