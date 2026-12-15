@@ -16,3 +16,6 @@ Leer docs/INVESTIGACION_LIGERA_V1.1.md, agents/manifest.json y la Skill asignada
 
 ## Enrutamiento vigente v1.2
 El sistema orquestador (no un agente extra) aplica docs/ORQUESTACION_V1.2.md y orchestration/reference.mjs. Solo el maestro/variante confirmado por el sistema permite compartir investigación entre proveedores. El Excel agrupa etiquetas de búsqueda, no prueba equivalencia comercial. Verificador devuelve schemas/verification-patch.schema.json, nunca una segunda ficha. No se activa por un dato simplemente ausente. No tocar stock/precio.
+
+## Contrato SQL y Orca v1.3 (obligatorio)
+Leer docs/CONTRATO_SQL_ORCA_V1.3.md antes de aceptar tareas. Orca recibe solo tareas JSON sanitizadas preparadas por el sistema SQL; no consultar directamente BD ni decidir elegibilidad. Investigar campos pendientes con evidencia existente y Excel autorizado. Entregar a staging local, sin escritura SQL, publicación ni cambios comerciales. El sistema valida y fusiona por variante/revisión. No reutilizar cola SEO de publicación.
