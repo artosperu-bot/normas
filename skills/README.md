@@ -1,30 +1,31 @@
-# Skills previstas para agentes
+# Skills del catálogo S-TECH
 
-Las Skills se crearán después de validar la propuesta funcional de catálogo maestro. Esta lista no activa agentes ni autoriza escrituras.
+Todas las Skills obedecen AGENTS.md y docs/ESPECIFICACION_FUNCIONAL_CATALOGO_V1.0.md. El contrato de salida está en schemas/agent-decision.schema.json.
 
-## Skills previstas
+## Skills implementadas en el repositorio
 
-1. **product-identity** — identificar fabricante y Part Number; encontrar ofertas equivalentes sin fusionar variantes.
-2. **variant-validation** — comparar atributos críticos, GTIN, región, color, capacidad, revisión y presentación.
-3. **category-taxonomy** — asignar categoría, subcategoría y tipo de artículo de S-TECH.
-4. **manufacturer-research** — consultar páginas y documentación oficial del fabricante.
-5. **technical-specs** — extraer atributos técnicos con fuente por campo.
-6. **official-images** — localizar y validar imágenes oficiales del modelo exacto.
-7. **catalog-qa** — auditar duplicados, conflictos, campos faltantes y trazabilidad.
-8. **stock-price-integrity** — revisar observaciones comerciales sin alterar identidad ni inventar disponibilidad.
+| Skill | Archivo | Uso |
+|---|---|---|
+| Coordinador | [catalog-orchestrator](catalog-orchestrator/SKILL.md) | Distribuye lotes, dependencias y controla cobertura |
+| Identidad | [product-identity](product-identity/SKILL.md) | Fabricante, PN, GTIN y candidatos de maestro |
+| Variantes | [variant-validation](variant-validation/SKILL.md) | RAM, capacidad, color, región, revisión, pack y configuración |
+| Taxonomía | [category-taxonomy](category-taxonomy/SKILL.md) | Categoría, subcategoría y tipo de artículo |
+| Fabricante | [manufacturer-research](manufacturer-research/SKILL.md) | Evidencia oficial por modelo y campo |
+| Especificaciones | [technical-specs](technical-specs/SKILL.md) | Extracción tipada, normalización y limpieza |
+| Imágenes | [official-images](official-images/SKILL.md) | Galerías oficiales de la variante exacta |
+| Integridad comercial | [stock-price-integrity](stock-price-integrity/SKILL.md) | Stock, ubicación, frescura, precio e impuestos |
+| QA | [catalog-qa](catalog-qa/SKILL.md) | Duplicados, conflictos, cobertura y aceptación |
 
-## Contrato común de una Skill
+## Reglas
 
-Cada SKILL.md deberá definir:
+- Leer la Skill completa; el nombre no basta.
+- Usar solo el alcance y herramientas autorizadas.
+- No aceptar como oficial una fuente del distribuidor.
+- No usar marketplace para imágenes.
+- No convertir stock desconocido en cero.
+- No escribir producción.
+- Registrar skill_version y run_id.
 
-- nombre y descripción de activación;
-- alcance y exclusiones;
-- entradas y fuentes autorizadas;
-- procedimiento paso a paso;
-- reglas de identidad y evidencia;
-- criterios de decisión;
-- formato de salida estructurado;
-- casos de conflicto y escalamiento;
-- prohibiciones de escritura.
+## Activación
 
-Todas las Skills deben obedecer AGENTS.md y docs/PROPUESTA_CATALOGO_MAESTRO_V0.1.md.
+La existencia de SKILL.md en GitHub no conecta automáticamente una Skill a un agente. Cada runtime debe leer AGENTS.md, consultar agents/manifest.json y cargar el archivo SKILL.md asignado. Verificar este comportamiento antes de ejecutar lotes masivos.
