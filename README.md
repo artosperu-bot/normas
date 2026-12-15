@@ -14,3 +14,6 @@
 La entrada es el PN/modelo y marca que entrega el sistema de S-TECH, más el archivo externo STECH_Marcas_Activas_Fuentes.xlsx. Este repositorio no contiene una copia del Excel; el entorno ejecutor debe recibirlo. No crear un catálogo paralelo.
 
 No corresponde a estos agentes homologar ofertas, administrar maestros, clasificar masivamente, modificar stock/precio, ERP, SEO, publicar productos, programar recorridos ni revisar toda la base. El sistema principal consume sus resultados. No activar las Skills anteriores como etapas obligatorias.
+
+## Orquestación v1.2
+[Reglas de asignación](docs/ORQUESTACION_V1.2.md) · [Lógica de referencia](orchestration/reference.mjs) · [Pruebas reproducibles](tests/orchestration.test.mjs) · [Salida del verificador](schemas/verification-patch.schema.json). Ejecutar `node tests/orchestration.test.mjs`. El runtime de S-TECH debe integrar el control atómico de tareas; no está desplegado por estos archivos.

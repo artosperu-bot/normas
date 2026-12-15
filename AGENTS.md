@@ -13,3 +13,6 @@ Leer docs/INVESTIGACION_LIGERA_V1.1.md, agents/manifest.json y la Skill asignada
 9. Conservar fuente por campo, fecha y estado. Excluir PII, formularios, texto de interfaz, precio y stock de las especificaciones.
 10. Entregar un único resultado consolidado conforme a schemas/product-research.schema.json. No escribir en DB, web, ERP ni publicación; no cambiar identidad o vínculos comerciales.
 11. No ejecutar otros agentes o Skills como paso obligatorio. Ante falta de información, devolver parcial y motivo; no repetir indefinidamente. No asumir que la ausencia de datos equivale a equivalencia.
+
+## Enrutamiento vigente v1.2
+El sistema orquestador (no un agente extra) aplica docs/ORQUESTACION_V1.2.md y orchestration/reference.mjs. Solo el maestro/variante confirmado por el sistema permite compartir investigación entre proveedores. El Excel agrupa etiquetas de búsqueda, no prueba equivalencia comercial. Verificador devuelve schemas/verification-patch.schema.json, nunca una segunda ficha. No se activa por un dato simplemente ausente. No tocar stock/precio.

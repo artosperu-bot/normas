@@ -15,3 +15,5 @@ Leer AGENTS.md y docs/INVESTIGACION_LIGERA_V1.1.md. Recibir marca, PN/modelo, va
 7. No escribir base, homologar ofertas, cambiar stock/precio, publicar ni clasificar masivamente. No invocar otras Skills como etapas.
 
 Una fuente clara y suficiente cierra el dato; no se exige corroboración duplicada de todos los campos.
+## Entrega al orquestador v1.2
+Recibir request_id, revisión/tarea asignada y campos pedidos. Si hay duda crítica, marcar REVIEW y verification.status=REQUESTED con campos concretos y motivo; si solo falta UPC/EAN sin contradicción, PARTIAL y missing con motivo, sin verificador. Registrar campos intentados incluso sin resultado; no abrir otro agente por cuenta propia. El orquestador decide y conserva revisión del resultado.

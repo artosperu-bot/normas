@@ -12,3 +12,5 @@ Leer AGENTS.md y docs/INVESTIGACION_LIGERA_V1.1.md. Recibir resultado del invest
 4. Devolver únicamente campos confirmados/corregidos/no resueltos y evidencia; el sistema consolida el resultado. No inventar información.
 5. Si persiste conflicto, marcar pendiente. No llamar a un tercer investigador.
 6. Sin escritura de producción, ERP, precio, stock, vínculos o publicación.
+## Contrato obligatorio v1.2
+Usar schemas/verification-patch.schema.json: request_id, result_revision de la ficha recibida y checks de todos y solo los campos asignados. Cada check contiene field, status (CONFIRMED/CORRECTED/UNRESOLVED), reason, source_ids; value solo para CORRECTED con evidencia. Si hay fuente nueva, incluir sources. No alterar campos ajenos ni emitir una ficha completa. Una única revisión por revisión de investigación; unresolved cierra sin tercer agente.

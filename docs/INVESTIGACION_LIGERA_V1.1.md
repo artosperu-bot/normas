@@ -39,3 +39,6 @@ Una tarea por variante confirmada, deduplicación de tareas en el sistema, reuti
 
 ## Estado
 Norma operativa vigente, no agente desplegado. Las Skills de identidad, variantes, taxonomía, especificaciones, imágenes, stock/precio, coordinador y QA de v1.0 se conservan como referencias históricas; no se ejecutan como agentes independientes. El sistema principal conserva esas responsabilidades fuera de este flujo.
+
+## Complemento operativo v1.2
+Para la asignación, deduplicación, caché y salida puntual del verificador, rige docs/ORQUESTACION_V1.2.md. No añadir agentes. El agrupamiento del Excel sirve para buscar fuentes y no demuestra identidad comercial.

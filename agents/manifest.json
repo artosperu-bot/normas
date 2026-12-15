@@ -1,5 +1,5 @@
 {
-  "manifest_version": "1.1",
+  "manifest_version": "1.2",
   "mode": "RESEARCH_ONLY",
   "global_instructions": [
     "AGENTS.md",
@@ -29,7 +29,8 @@
         "ambiguous_image",
         "requested_sample"
       ],
-      "may_write_production": false
+      "may_write_production": false,
+      "output_schema": "schemas/verification-patch.schema.json"
     }
   ],
   "inactive_legacy_skills": [
@@ -41,5 +42,16 @@
     "official-images",
     "stock-price-integrity",
     "catalog-qa"
-  ]
+  ],
+  "orchestration": {
+    "reference": "orchestration/reference.mjs",
+    "instructions": "docs/ORQUESTACION_V1.2.md",
+    "test_command": "node tests/orchestration.test.mjs",
+    "runtime_must_enforce_atomic_claim": true,
+    "one_active_job_per_key": true,
+    "max_verifier_per_revision": 1,
+    "verification_patch_schema": "schemas/verification-patch.schema.json",
+    "max_routes_default": 3,
+    "max_transient_retry_per_route": 1
+  }
 }
