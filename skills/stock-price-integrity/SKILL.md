@@ -11,6 +11,7 @@ Asegurar que las decisiones de abastecimiento utilicen datos actuales, comparabl
 ## Lectura obligatoria
 - docs/OFERTAS_STOCK_PRECIOS_Y_ABASTECIMIENTO.md
 - docs/ARQUITECTURA_DATOS_ACTUAL_Y_BRECHAS.md
+- data/stock_price_rules_v1.json
 
 ## Procedimiento
 1. Mantener separado el producto maestro y cada oferta.
