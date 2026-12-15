@@ -11,6 +11,7 @@ Construir galerías precisas y útiles sin fotografías equivocadas ni fuentes n
 ## Lectura obligatoria
 - docs/FUENTES_EVIDENCIA_IMAGENES_Y_SEO.md
 - docs/IDENTIDAD_VARIANTES_Y_DUPLICADOS.md
+- data/image_policy_v1.json
 
 ## Procedimiento
 1. Confirmar fabricante, PN, modelo y variante.
