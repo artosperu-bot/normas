@@ -1,3 +1,5 @@
+> **Nota de vigencia:** este documento fue la propuesta inicial. La especificación integral y los documentos especializados v1.0-draft amplían y precisan las reglas. Para agentes, usar como norma principal [ESPECIFICACION_FUNCIONAL_CATALOGO_V1.0.md](ESPECIFICACION_FUNCIONAL_CATALOGO_V1.0.md), junto con identidad, taxonomía, ofertas, fuentes y QA. Este borrador no autoriza cambios en producción.
+
 # Propuesta de catálogo maestro S-TECH — v0.1
 
 **Estado: BORRADOR PARA VALIDACIÓN.**  
