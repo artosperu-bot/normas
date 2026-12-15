@@ -1,0 +1,22 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"https://github.com/artosperu-bot/normas/blob/main/schemas/source-evidence.schema.json",
+  "title":"S-TECH Source Evidence",
+  "type":"object",
+  "additionalProperties":false,
+  "required":["source_type","url","official","verified_at","supports"],
+  "properties":{
+    "source_type":{"enum":["MANUFACTURER_PRODUCT_PAGE","MANUFACTURER_REGIONAL_PAGE","OFFICIAL_DATASHEET","OFFICIAL_MANUAL","OFFICIAL_SUPPORT_PORTAL","DISTRIBUTOR_PAGE","OTHER_AUXILIARY"]},
+    "url":{"type":"string","format":"uri"},
+    "title":{"type":["string","null"]},
+    "host":{"type":["string","null"]},
+    "official":{"type":"boolean"},
+    "region":{"type":["string","null"]},
+    "language":{"type":["string","null"]},
+    "verified_at":{"type":"string","format":"date-time"},
+    "supports":{"type":"array","items":{"type":"string"},"minItems":1},
+    "snapshot_hash":{"type":["string","null"]},
+    "extraction_method":{"type":["string","null"]},
+    "result":{"enum":["CONFIRMED","PARTIAL","CONFLICT","NOT_FOUND","ACCESS_ERROR"]}
+  }
+}
