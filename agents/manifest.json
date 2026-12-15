@@ -1,10 +1,11 @@
 {
-  "manifest_version": "1.3",
+  "manifest_version": "1.4",
   "mode": "RESEARCH_ONLY",
   "global_instructions": [
     "AGENTS.md",
     "docs/INVESTIGACION_LIGERA_V1.1.md",
-    "docs/CONTRATO_SQL_ORCA_V1.3.md"
+    "docs/CONTRATO_SQL_ORCA_V1.3.md",
+    "docs/EXTRACCION_POR_FAMILIA_Y_VARIANTES.md"
   ],
   "external_input": {
     "filename": "STECH_Marcas_Activas_Fuentes.xlsx",
@@ -61,5 +62,13 @@
     "production_writes": false,
     "initial_output": "local_json_staging",
     "runtime_status": "integration_pending"
+  },
+  "research_batch": {
+    "group_by": "manufacturer_platform",
+    "reuse_scope": "evidence_per_field",
+    "preserve_regional_part_number": true,
+    "asset_deduplication": "sha256",
+    "save_each_partial": true,
+    "stop_only_global_blocker": true
   }
 }
