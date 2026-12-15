@@ -1,0 +1,71 @@
+{
+  "schema_version":"1.0-draft",
+  "status":"propuesta_para_dry_run",
+  "automatic_link_requires_all": [
+    "manufacturer_identifier_is_valid",
+    "candidate_is_unique_in_supplier_context",
+    "canonical_brand_is_compatible",
+    "exact_manufacturer_part_number_or_valid_gtin_match",
+    "critical_variant_attributes_have_no_conflict",
+    "no_duplicate_offer_ambiguity",
+    "evidence_is_recorded"
+  ],
+  "strong_match_paths":[
+    {
+      "id":"VALID_GTIN",
+      "conditions":["valid_gtin_checksum","same_normalized_gtin","brand_compatible","variant_no_conflict","unique_candidate"],
+      "note":"GTIN coincidence does not override explicit brand, region, condition or variant conflict."
+    },
+    {
+      "id":"EXACT_BRAND_AND_MANUFACTURER_PN",
+      "conditions":["same_approved_canonical_brand","exact_manufacturer_part_number","manufacturer_pn_not_supplier_code","unique_candidate","variant_no_conflict","evidence_recorded"],
+      "note":"When the manufacturer identity or SKU provenance is not established, keep as candidate until corroborated."
+    },
+    {
+      "id":"OFFICIAL_PN_ALIAS",
+      "conditions":["official_manufacturer_source_documents_alias","same_exact_variant","brand_compatible","unique_candidate","variant_no_conflict"],
+      "note":"Record both original PNs and the official equivalence source."
+    }
+  ],
+  "candidate_only_paths":[
+    "part_number_matches_after_format_compaction",
+    "same_model_family",
+    "similar_product_name",
+    "semantic_similarity",
+    "supplier_description_match",
+    "incomplete_gtin_or_missing_brand",
+    "supplier_row_validation_without_cross_supplier_evidence"
+  ],
+  "block_or_review_conditions":[
+    "valid_gtin_conflict",
+    "manufacturer_brand_conflict",
+    "critical_variant_attribute_conflict",
+    "part_number_reused_or_ambiguous",
+    "multiple_candidates_from_same_supplier",
+    "different_region_or_keyboard_variant",
+    "different_capacity_or_configuration",
+    "different_color_when_it_defines_sku",
+    "different_revision",
+    "different_condition",
+    "different_pack_or_bundle",
+    "accessory_compatibility_mistaken_for_product_identity",
+    "invalid_or_missing_manufacturer_identifier"
+  ],
+  "part_number_normalization":{
+    "preserve_raw":true,
+    "uppercase_for_comparison":true,
+    "normalize_unicode_and_repeated_spaces":true,
+    "preserve_hash_slash_dot_hyphen_suffix_and_revision":true,
+    "compact_key_is_candidate_search_only":true,
+    "supplier_code_is_not_manufacturer_pn":true
+  },
+  "gtin_validation":{
+    "allowed_lengths":[8,12,13,14],
+    "require_ascii_digits":true,
+    "require_check_digit":true,
+    "canonical_storage":"GTIN-14",
+    "preserve_original_and_leading_zeroes":true
+  },
+  "decision_statuses":["VINCULO_CONFIRMADO","CANDIDATO","REVISION_HUMANA","CONFLICTO","NUEVO_MAESTRO_PROPUESTO","SIN_IDENTIFICADOR","INACTIVO_HISTORICO"],
+  "confidence_policy":"Confidence is explanatory metadata, not a substitute for mandatory evidence. No numeric threshold overrides a critical conflict or missing required proof."
+}
