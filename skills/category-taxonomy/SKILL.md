@@ -12,6 +12,7 @@ Asignar una única categoría primaria, subcategoría y tipo de artículo basán
 - docs/TAXONOMIA_Y_ATRIBUTOS_V1.0.md
 - data/taxonomy_v1.json
 - data/source_category_map_v1.json
+- data/filter_profiles_v1.json
 
 ## Procedimiento
 1. Conservar categoría y subcategoría de origen.
