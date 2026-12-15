@@ -1,0 +1,389 @@
+{
+  "schema_version": "1.0-draft",
+  "status": "propuesta_para_validacion",
+  "public_filter_allowed_states": [
+    "VERIFIED_MANUFACTURER",
+    "VERIFIED_OFFICIAL_DOCUMENT"
+  ],
+  "supplier_reported_allowed_only_after_qa": true,
+  "profiles": [
+    {
+      "category": "COMPUTADORAS",
+      "subcategory": "LAPTOP_NOTEBOOK",
+      "filters": [
+        "manufacturer_brand",
+        "cpu_model",
+        "cpu_family",
+        "ram_capacity_gb",
+        "ram_type",
+        "ram_speed_mts",
+        "storage_capacity_gb",
+        "storage_interface",
+        "screen_size_in",
+        "resolution",
+        "gpu_model",
+        "operating_system",
+        "keyboard_layout",
+        "screen_touch",
+        "color",
+        "condition"
+      ]
+    },
+    {
+      "category": "COMPUTADORAS",
+      "subcategory": "DESKTOP_TORRE",
+      "filters": [
+        "manufacturer_brand",
+        "cpu_model",
+        "ram_capacity_gb",
+        "storage_capacity_gb",
+        "storage_interface",
+        "gpu_model",
+        "operating_system",
+        "form_factor"
+      ]
+    },
+    {
+      "category": "COMPUTADORAS",
+      "subcategory": "MINI_PC_BAREBONE",
+      "filters": [
+        "manufacturer_brand",
+        "cpu_model",
+        "ram_capacity_gb",
+        "ram_max_capacity_gb",
+        "storage_capacity_gb",
+        "connectivity",
+        "form_factor"
+      ]
+    },
+    {
+      "category": "SERVIDORES_DATACENTER",
+      "subcategory": "SERVIDOR_RACK",
+      "filters": [
+        "manufacturer_brand",
+        "cpu_model",
+        "cpu_cores",
+        "ram_capacity_gb",
+        "ram_max_capacity_gb",
+        "storage_capacity_gb",
+        "network_port_speed_mbps",
+        "form_factor"
+      ]
+    },
+    {
+      "category": "COMPONENTES",
+      "subcategory": "MEMORIA_RAM",
+      "filters": [
+        "manufacturer_brand",
+        "ram_capacity_gb",
+        "ram_module_count",
+        "ram_module_capacity_gb",
+        "ram_type",
+        "ram_form_factor",
+        "ram_speed_mts",
+        "ram_ecc",
+        "ram_registered",
+        "ram_latency_cl",
+        "ram_voltage_v"
+      ]
+    },
+    {
+      "category": "COMPONENTES",
+      "subcategory": "PLACA_MADRE",
+      "filters": [
+        "manufacturer_brand",
+        "motherboard_socket",
+        "motherboard_chipset",
+        "form_factor",
+        "ram_type",
+        "ram_max_capacity_gb",
+        "ram_slots",
+        "m2_slots",
+        "sata_ports",
+        "pcie_slots",
+        "connectivity"
+      ]
+    },
+    {
+      "category": "COMPONENTES",
+      "subcategory": "PROCESADOR",
+      "filters": [
+        "manufacturer_brand",
+        "cpu_model",
+        "cpu_cores",
+        "cpu_threads",
+        "cpu_frequency_ghz",
+        "cpu_cache_mb",
+        "motherboard_socket",
+        "tdp_w"
+      ]
+    },
+    {
+      "category": "COMPONENTES",
+      "subcategory": "TARJETA_GRAFICA",
+      "filters": [
+        "manufacturer_brand",
+        "gpu_model",
+        "gpu_vram_gb",
+        "gpu_memory_type",
+        "gpu_length_mm",
+        "gpu_power_connectors",
+        "connectivity"
+      ]
+    },
+    {
+      "category": "ALMACENAMIENTO",
+      "subcategory": "SSD_SATA_INTERNO",
+      "filters": [
+        "manufacturer_brand",
+        "storage_capacity_gb",
+        "storage_form_factor",
+        "storage_interface",
+        "nand_type",
+        "seq_read_mbps",
+        "seq_write_mbps",
+        "tbw",
+        "mtbf_hours",
+        "storage_encryption"
+      ]
+    },
+    {
+      "category": "ALMACENAMIENTO",
+      "subcategory": "SSD_NVME_INTERNO",
+      "filters": [
+        "manufacturer_brand",
+        "storage_capacity_gb",
+        "storage_form_factor",
+        "storage_interface",
+        "nand_type",
+        "seq_read_mbps",
+        "seq_write_mbps",
+        "tbw",
+        "mtbf_hours",
+        "storage_encryption"
+      ]
+    },
+    {
+      "category": "ALMACENAMIENTO",
+      "subcategory": "USB_FLASH",
+      "filters": [
+        "manufacturer_brand",
+        "storage_capacity_gb",
+        "connectivity",
+        "seq_read_mbps",
+        "seq_write_mbps"
+      ]
+    },
+    {
+      "category": "IMPRESION_DIGITALIZACION",
+      "subcategory": "IMPRESORA_INKJET",
+      "filters": [
+        "manufacturer_brand",
+        "print_technology",
+        "print_color",
+        "print_functions",
+        "print_duplex",
+        "print_adf",
+        "print_speed_ppm",
+        "paper_size_max",
+        "connectivity"
+      ]
+    },
+    {
+      "category": "IMPRESION_DIGITALIZACION",
+      "subcategory": "ESCANER",
+      "filters": [
+        "manufacturer_brand",
+        "scanner_type",
+        "scanner_duplex",
+        "scan_resolution_dpi",
+        "print_speed_ppm",
+        "paper_size_max",
+        "connectivity"
+      ]
+    },
+    {
+      "category": "CONSUMIBLES",
+      "subcategory": "TONER",
+      "filters": [
+        "manufacturer_brand",
+        "ink_toner_color",
+        "yield_pages",
+        "pack_quantity",
+        "compatibility_models"
+      ]
+    },
+    {
+      "category": "CONSUMIBLES",
+      "subcategory": "TINTA_BOTELLA",
+      "filters": [
+        "manufacturer_brand",
+        "ink_toner_color",
+        "pack_quantity",
+        "compatibility_models"
+      ]
+    },
+    {
+      "category": "MONITORES_PANTALLAS",
+      "subcategory": "MONITOR",
+      "filters": [
+        "manufacturer_brand",
+        "screen_size_in",
+        "resolution",
+        "panel_type",
+        "refresh_rate_hz",
+        "response_time_ms",
+        "brightness_nits",
+        "aspect_ratio",
+        "screen_touch",
+        "vesa_mount",
+        "connectivity"
+      ]
+    },
+    {
+      "category": "REDES_COMUNICACIONES",
+      "subcategory": "ROUTER",
+      "filters": [
+        "manufacturer_brand",
+        "wireless_standard",
+        "wifi_bands",
+        "ethernet_ports",
+        "network_port_speed_mbps",
+        "connectivity"
+      ]
+    },
+    {
+      "category": "REDES_COMUNICACIONES",
+      "subcategory": "SWITCH",
+      "filters": [
+        "manufacturer_brand",
+        "ethernet_ports",
+        "network_port_speed_mbps",
+        "poe_ports_count",
+        "poe_budget_w",
+        "sfp_ports_count",
+        "managed_switch"
+      ]
+    },
+    {
+      "category": "AUDIO_VIDEO",
+      "subcategory": "HEADSET_AUDIFONO",
+      "filters": [
+        "manufacturer_brand",
+        "connection_type",
+        "connectivity",
+        "color"
+      ]
+    },
+    {
+      "category": "PERIFERICOS_ACCESORIOS",
+      "subcategory": "TECLADO",
+      "filters": [
+        "manufacturer_brand",
+        "connection_type",
+        "keyboard_layout",
+        "keyboard_language",
+        "connectivity",
+        "color"
+      ]
+    },
+    {
+      "category": "PERIFERICOS_ACCESORIOS",
+      "subcategory": "MOUSE",
+      "filters": [
+        "manufacturer_brand",
+        "connection_type",
+        "connectivity",
+        "color"
+      ]
+    },
+    {
+      "category": "SEGURIDAD_ELECTRONICA",
+      "subcategory": "CAMARA_IP",
+      "filters": [
+        "manufacturer_brand",
+        "camera_resolution_mp",
+        "camera_lens_mm",
+        "night_vision_m",
+        "ip_rating",
+        "connectivity"
+      ]
+    },
+    {
+      "category": "SEGURIDAD_ELECTRONICA",
+      "subcategory": "NVR",
+      "filters": [
+        "manufacturer_brand",
+        "dvr_nvr_channels",
+        "storage_capacity_gb",
+        "connectivity"
+      ]
+    },
+    {
+      "category": "ENERGIA",
+      "subcategory": "UPS_ONLINE",
+      "filters": [
+        "manufacturer_brand",
+        "capacity_va",
+        "power_w",
+        "topology",
+        "input_voltage_v",
+        "output_voltage_v",
+        "ups_runtime_min",
+        "outlets_count",
+        "battery_type"
+      ]
+    },
+    {
+      "category": "ENERGIA",
+      "subcategory": "POWER_BANK",
+      "filters": [
+        "manufacturer_brand",
+        "capacity_mah",
+        "battery_capacity_wh",
+        "max_output_w",
+        "usb_pd_w",
+        "charging_protocols",
+        "ports_count"
+      ]
+    },
+    {
+      "category": "MOVILES_WEARABLES",
+      "subcategory": "SMARTPHONE",
+      "filters": [
+        "manufacturer_brand",
+        "model",
+        "ram_capacity_gb",
+        "storage_capacity_gb",
+        "screen_size_in",
+        "resolution",
+        "color",
+        "region",
+        "connectivity"
+      ]
+    },
+    {
+      "category": "SOFTWARE_LICENCIAS",
+      "subcategory": "LICENCIA_PERPETUA",
+      "filters": [
+        "manufacturer_brand",
+        "model",
+        "license_users",
+        "license_devices",
+        "license_region"
+      ]
+    },
+    {
+      "category": "SOFTWARE_LICENCIAS",
+      "subcategory": "SUSCRIPCION",
+      "filters": [
+        "manufacturer_brand",
+        "model",
+        "license_term_months",
+        "license_users",
+        "license_devices",
+        "license_region"
+      ]
+    }
+  ]
+}
