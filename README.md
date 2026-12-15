@@ -39,6 +39,9 @@ El stock cero no elimina identidad. El nombre parecido no demuestra equivalencia
 - [Fuentes, evidencia, imágenes y SEO](docs/FUENTES_EVIDENCIA_IMAGENES_Y_SEO.md)
 - [Arquitectura de agentes y Skills](docs/ARQUITECTURA_AGENTES_SKILLS.md)
 - [QA, gobernanza y plan](docs/QA_GOBERNANZA_Y_PLAN.md)
+- [Filtros inteligentes por categoría](docs/PLAN_FILTROS_INTELIGENTES.md)
+- [Arquitectura API y consumo web](docs/ARQUITECTURA_API_Y_CONSUMO_WEB.md)
+- [Decisiones base v1.0](docs/DECISIONES_BASE_V1.0.md)
 - [Auditoría DB 15-12-2026](docs/AUDITORIA_DB_2026-12-15.md)
 
 ## Contratos para agentes
@@ -47,6 +50,7 @@ El stock cero no elimina identidad. El nombre parecido no demuestra equivalencia
 - [Mapeo de categorías de origen](data/source_category_map_v1.json)
 - [Diccionario de atributos](data/attribute_dictionary_v1.json)
 - [Alias candidatos de marcas](data/brand_aliases_v1.json)
+- [Perfiles de filtros por subcategoría](data/filter_profiles_v1.json)
 - [Esquema de decisiones](schemas/agent-decision.schema.json)
 - [Manifiesto de agentes](agents/manifest.json)
 
