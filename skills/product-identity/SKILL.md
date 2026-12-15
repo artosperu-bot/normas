@@ -13,6 +13,7 @@ Determinar si dos ofertas corresponden al mismo producto maestro y variante exac
 - docs/IDENTIDAD_VARIANTES_Y_DUPLICADOS.md
 - docs/ARQUITECTURA_DATOS_ACTUAL_Y_BRECHAS.md
 - data/brand_aliases_v1.json
+- data/identity_rules_v1.json
 
 ## Entradas
 Proveedor, ID de oferta, código externo, marca raw, PN raw, EAN/UPC, nombre, atributos originales, identificadores auxiliares y vínculo maestro actual.
