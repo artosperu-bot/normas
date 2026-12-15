@@ -6,14 +6,14 @@ Consulta de solo lectura ejecutada en PC020 sobre la base DB_DISTRIBUIDORES. Los
 
 | Distribuidor | Ofertas activas |
 |---|---:|
-| Deltron | 4,177 |
+| Deltron | 4,181 |
 | Compudiskett | 3,928 |
 | Intcomex | 3,357 |
 | Ingram | 1,376 |
 | Igarashi | 634 |
-| **Total** | **13,472** |
+| **Total** | **13,476** |
 
-Los 13,472 son registros/ofertas de distribuidores, no productos maestros únicos.
+Los 13,476 son registros/ofertas de distribuidores, no productos maestros únicos.
 
 ## 2. Estado del maestro actual
 
@@ -23,9 +23,9 @@ Los 13,472 son registros/ofertas de distribuidores, no productos maestros único
 | Productos maestros activos | 655 |
 | Ofertas activas vinculadas | 1,441 |
 | Maestros con al menos una oferta vinculada | 655 |
-| Ofertas activas sin vincular en tablas dbo | 10,655 |
+| Ofertas activas sin vincular en tablas dbo | 10,659 |
 | Ofertas activas de Ingram sin vinculación directa | 1,376 |
-| **Ofertas activas sin vincular en total** | **12,031** |
+| **Ofertas activas sin vincular en total** | **12,035** |
 
 Los estados VALIDADO_DETALLE y VALIDADO_FILA describen la validación de una fila/oferta. No garantizan que dos ofertas de distribuidores distintos representen la misma variante.
 
@@ -33,7 +33,7 @@ Los estados VALIDADO_DETALLE y VALIDADO_FILA describen la validación de una fil
 
 - 161 cadenas de marca originales distintas.
 - 61 categorías originales distintas.
-- 3,471 ofertas activas sin categoría asignada.
+- 3,473 ofertas activas sin categoría asignada.
 
 Las marcas originales incluyen alias, familias y etiquetas que deben revisarse. Ejemplos: HP, HEWLETT PACKARD, HP COMERCIAL, Lenovo - IDEA, Lenovo - THINKPAD, Logitech G, Logitech VC, ADATA TECHNOLOGY, A-DATA y TEAM GROUP.
 
@@ -43,7 +43,7 @@ No unificar cadenas solo por similitud textual.
 
 | Categoría original | Registros |
 |---|---:|
-| Sin categoría | 3,471 |
+| Sin categoría | 3,473 |
 | Almacenamiento | 1,139 |
 | Componentes | 1,105 |
 | Computadoras | 873 |
