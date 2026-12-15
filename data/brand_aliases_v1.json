@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0-draft",
+  "status": "candidate_dictionary",
+  "policy": "Los alias no se aplican globalmente hasta comprobar fabricante, dominio y contexto de producto. Conservar siempre la marca original.",
+  "existing_code_aliases_to_review": [
+    {"raw":"LENOVO - IDEA","canonical":"LENOVO","status":"candidate_from_existing_code"},
+    {"raw":"LENOVO - THINKPAD","canonical":"LENOVO","status":"candidate_from_existing_code"},
+    {"raw":"ASUS - COMERCIAL","canonical":"ASUS","status":"candidate_from_existing_code"},
+    {"raw":"ASUS - CONSUMO","canonical":"ASUS","status":"candidate_from_existing_code"},
+    {"raw":"MSI - CONSUMO","canonical":"MSI","status":"candidate_from_existing_code"},
+    {"raw":"EPSON - COMERCIAL","canonical":"EPSON","status":"candidate_from_existing_code"},
+    {"raw":"TOSHIBA - STORAGE","canonical":"TOSHIBA","status":"candidate_from_existing_code"},
+    {"raw":"AMD - OEM","canonical":"AMD","status":"candidate_from_existing_code"}
+  ],
+  "must_not_merge_without_official_proof": [
+    ["HP","HPE"],
+    ["MI","XIAOMI"],
+    ["LOGITECH","LOGITECH G"],
+    ["LOGITECH","LOGITECH VC"],
+    ["TEAMGROUP","TEAM GROUP"],
+    ["ADATA","A-DATA"],
+    ["LENOVO","MOTOROLA"]
+  ],
+  "review_rules": [
+    "No usar categoría o línea comercial como fabricante.",
+    "No confundir fabricante del chipset con marca de la tarjeta o equipo.",
+    "No transformar una marca de proveedor en marca de fabricante.",
+    "Los aliases deben tener fuente oficial, fecha, alcance y responsable.",
+    "Un alias puede ser válido solo para una familia o país; registrar ese alcance."
+  ]
+}
