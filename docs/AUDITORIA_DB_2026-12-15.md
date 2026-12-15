@@ -33,7 +33,7 @@ Los estados VALIDADO_DETALLE y VALIDADO_FILA describen la validación de una fil
 
 - 161 cadenas de marca originales distintas.
 - 61 categorías originales distintas.
-- 3,469 ofertas activas sin categoría asignada.
+- 3,471 ofertas activas sin categoría asignada.
 
 Las marcas originales incluyen alias, familias y etiquetas que deben revisarse. Ejemplos: HP, HEWLETT PACKARD, HP COMERCIAL, Lenovo - IDEA, Lenovo - THINKPAD, Logitech G, Logitech VC, ADATA TECHNOLOGY, A-DATA y TEAM GROUP.
 
@@ -43,7 +43,7 @@ No unificar cadenas solo por similitud textual.
 
 | Categoría original | Registros |
 |---|---:|
-| Sin categoría | 3,469 |
+| Sin categoría | 3,471 |
 | Almacenamiento | 1,139 |
 | Componentes | 1,105 |
 | Computadoras | 873 |
@@ -166,3 +166,46 @@ El modelo actual requiere una capa de taxonomía, atributos, evidencias, imágen
 ## 9. Alcance de esta auditoría
 
 Consulta de lectura. No se insertaron, actualizaron ni eliminaron productos, vínculos, precios, stock ni estructuras.
+
+
+## 10. Ampliación de auditoría de estructura — consulta posterior del mismo día
+
+Se revisaron también las columnas de las tablas de identidad, evidencia, imágenes, clasificación y enriquecimiento.
+
+### Tablas y brechas confirmadas
+
+- PRD_PRODUCTO_MAESTRO contiene identidad básica, sin categoría/subcategoría ni atributos técnicos normalizados.
+- PRD_PRODUCTO_DISTRIBUIDOR conserva categoría/subcategoría, familia_id, producto_maestro_id, atributos_json y estados de identidad.
+- ingram.PRODUCTO conserva clasificación, confianza y motivo, pero no tiene producto_maestro_id en la estructura revisada.
+- PRD_IDENTIFICADOR está asociado a la oferta, no directamente al maestro.
+- PRD_PRODUCTO_FUENTE_VALIDACION está asociado a la oferta.
+- PRD_DELTRON_IMAGEN y PRD_LENOVO_PSREF_IMAGEN son registros multimedia específicos por origen, no una biblioteca universal del maestro.
+- ENR_PRODUCTO_TAREA también está asociado a producto_distribuidor_id.
+- PRC_PRECIO_ACTUAL e INV_STOCK_ACTUAL separan precio y stock en dbo; Ingram conserva sus tablas propias.
+
+### Conteos complementarios
+
+- PRD_PRODUCTO_CONTROL: 74 controles activos; 2 con producto_maestro_id y 74 con producto_distribuidor_id. Su semántica debe revisarse antes de reutilizarla.
+- PRD_PRODUCTO_FUENTE_VALIDACION: 399 registros revisados, todos DELTRON, es_oficial=0 y estado_consulta=OK. No constituyen evidencia oficial del fabricante.
+- PRD_DELTRON_IMAGEN: 1,305 registros de imagen; los grupos consultados reportan calidad MEDIA y formatos JPEG/PNG.
+- PRD_LENOVO_PSREF_IMAGEN: 1,486 registros; 1,441 AVIF, 36 JPEG y 9 WEBP.
+- PRD_IDENTIFICADOR: 12,372 registros PART_NUMBER validados en 12,025 ofertas; 7,131 MINI_CODIGO validados en 7,114 ofertas; 55 MINI_CODIGO no validados; 260 EAN validados y 208 UPC validados.
+- Clasificación Ingram: 492 OK, 269 OK_INFERIDO y 615 sin estado/categoría.
+
+### Limpieza de atributos
+
+La inspección de atributos_json encontró que el bloque especificaciones mezcla datos técnicos con:
+- ubicación de almacenes;
+- mensajes de stock y disponibilidad;
+- textos de interfaz/formularios;
+- datos de contacto.
+
+No deben convertirse en atributos técnicos, filtros, descripciones ni SEO. Los datos personales deben filtrarse de toda salida de agente.
+
+### Código existente
+
+- web_supply_identity.py resuelve ofertas de distribuidores para productos del canal WEB_STECH; no es por sí solo el motor universal del catálogo maestro.
+- web_supply_variants.py realiza extracción conservadora de ciertos atributos; debe ampliarse por taxonomía.
+- product_tax.py contiene lógica tributaria específica, incluida una regla acotada para Ingram. Debe preservarse y probarse.
+
+Esta ampliación fue de lectura. No se modificaron tablas, registros, precios, stock, imágenes ni vínculos.
