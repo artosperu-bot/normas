@@ -1,0 +1,24 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"https://github.com/artosperu-bot/normas/blob/main/schemas/attribute-value.schema.json",
+  "title":"S-TECH Product Attribute Value",
+  "type":"object",
+  "additionalProperties":false,
+  "required":["code","raw_value","normalized_value","state","identity_critical","filterable"],
+  "properties":{
+    "code":{"type":"string","minLength":1},
+    "raw_value":{},
+    "normalized_value":{},
+    "unit":{"type":["string","null"]},
+    "state":{"enum":["VERIFIED_MANUFACTURER","VERIFIED_OFFICIAL_DOCUMENT","SUPPLIER_REPORTED","INFERRED","MISSING","CONFLICT","NOT_APPLICABLE"]},
+    "identity_critical":{"type":"boolean"},
+    "filterable":{"type":"boolean"},
+    "source_url":{"type":["string","null"],"format":"uri"},
+    "source_title":{"type":["string","null"]},
+    "source_type":{"type":["string","null"]},
+    "source_official":{"type":["boolean","null"]},
+    "verified_at":{"type":["string","null"],"format":"date-time"},
+    "region":{"type":["string","null"]},
+    "notes":{"type":["string","null"]}
+  }
+}
