@@ -17,3 +17,6 @@ Leer AGENTS.md y docs/INVESTIGACION_LIGERA_V1.1.md. Recibir marca, PN/modelo, va
 Una fuente clara y suficiente cierra el dato; no se exige corroboración duplicada de todos los campos.
 ## Entrega al orquestador v1.2
 Recibir request_id, revisión/tarea asignada y campos pedidos. Si hay duda crítica, marcar REVIEW y verification.status=REQUESTED con campos concretos y motivo; si solo falta UPC/EAN sin contradicción, PARTIAL y missing con motivo, sin verificador. Registrar campos intentados incluso sin resultado; no abrir otro agente por cuenta propia. El orquestador decide y conserva revisión del resultado.
+
+## Entrada SQL / Orca v1.3
+Leer docs/CONTRATO_SQL_ORCA_V1.3.md. Recibir JSON sanitizado: datos existentes, fuentes, fields, attempted_fields, identidad y revisión. No repetir campos confirmados, consultar SQL ni modificar registros. Resultado único JSON en staging; respetar contrato, devolver solo información solicitada y metadatos obligatorios. Si el Excel falta o no coincide, BLOCKED.
