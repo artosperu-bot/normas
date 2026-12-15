@@ -94,8 +94,7 @@
         "ACC. DE COMPUTO",
         "ACCESORIOS",
         "Accesorios para Computadores",
-        "Periféricos",
-        "Accesorios para Computadores"
+        "Periféricos"
       ],
       "candidate": "PERIFERICOS_ACCESORIOS",
       "rule": "Reclasificar por funcion concreta."
@@ -251,12 +250,6 @@
         "Videojuegos"
       ],
       "candidate": "GAMING"
-    },
-    {
-      "source": [
-        "REGALOS DE IMP"
-      ],
-      "candidate": "MERCHANDISING"
     },
     {
       "source": [
