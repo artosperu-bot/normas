@@ -10,7 +10,7 @@ Este archivo tiene prioridad sobre instrucciones genéricas de una Skill. Leerlo
 4. docs/SEGURIDAD_PRIVACIDAD_Y_OPERACION.md
 5. Documento de dominio correspondiente.
 6. La Skill completa en skills/<skill-name>/SKILL.md, según agents/manifest.json.
-7. Contrato schemas/agent-decision.schema.json.
+7. Contratos estructurados en schemas/: agent-decision, product-master, supplier-offer, attribute-value, stock-observation, price-observation, source-evidence e image-asset.
 
 ## Alcance permitido
 
