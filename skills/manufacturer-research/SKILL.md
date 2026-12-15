@@ -20,3 +20,6 @@ Recibir request_id, revisión/tarea asignada y campos pedidos. Si hay duda crít
 
 ## Entrada SQL / Orca v1.3
 Leer docs/CONTRATO_SQL_ORCA_V1.3.md. Recibir JSON sanitizado: datos existentes, fuentes, fields, attempted_fields, identidad y revisión. No repetir campos confirmados, consultar SQL ni modificar registros. Resultado único JSON en staging; respetar contrato, devolver solo información solicitada y metadatos obligatorios. Si el Excel falta o no coincide, BLOCKED.
+
+## Lotes y variantes regionales v1.4
+Aplicar docs/EXTRACCION_POR_FAMILIA_Y_VARIANTES.md: banco primero, una extracción por familia, indexar PN exacto y compartir solo campos respaldados por alcance oficial. No duplicar descarga por PN o país. Guardar cada ficha parcial y continuar ante faltantes individuales; detener por cuota/autenticación global. No convertir un PN regional diferente en identidad confirmada por semejanza.
