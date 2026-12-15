@@ -7,14 +7,14 @@
 
 | Distribuidor | Ofertas activas |
 |---|---:|
-| Deltron | 4,177 |
+| Deltron | 4,181 |
 | Compudiskett | 3,928 |
 | Intcomex | 3,357 |
 | Ingram | 1,376 |
 | Igarashi | 634 |
-| **Total** | **13,472** |
+| **Total** | **13,476** |
 
-Son ofertas/registros de distribuidores, no 13,472 productos maestros únicos.
+Son ofertas/registros de distribuidores, no 13,476 productos maestros únicos.
 
 ## 2. Tablas principales existentes
 
@@ -127,18 +127,18 @@ OK_INFERIDO debe mantenerse separado de clasificación verificada. No elevarlo a
 
 Estados de ofertas dbo:
 - Compudiskett: 16 PENDIENTE, 3,912 VALIDADO_DETALLE.
-- Deltron: 57 PENDIENTE, 4,008 VALIDADO_DETALLE, 114 VALIDADO_FILA.
+- Deltron: 57 PENDIENTE, 4,010 VALIDADO_DETALLE, 114 VALIDADO_FILA.
 - Igarashi: 634 VALIDADO_FILA.
 - Intcomex: 3,357 VALIDADO_FILA.
 - Ingram: 1,376 VALIDADO_FILA.
 
 Estos estados reflejan el nivel de validación de una fila/oferta. No son equivalentes a vínculo confirmado entre dos distribuidores.
 
-La auditoría de maestros registró 655 maestros, 1,441 ofertas vinculadas y 12,031 ofertas activas sin vínculo en esa fotografía. Se encontraron 37 pares maestro/proveedor con más de una oferta, máximo tres ofertas para un mismo par. Esos casos deben revisarse para evitar sumar duplicados.
+La auditoría de maestros registró 655 maestros, 1,441 ofertas vinculadas y 12,035 ofertas activas sin vínculo en esa fotografía. Se encontraron 37 pares maestro/proveedor con más de una oferta, máximo tres ofertas para un mismo par. Esos casos deben revisarse para evitar sumar duplicados.
 
 ## 9. Calidad de categorías
 
-En la consulta consolidada se encontraron 61 valores de categoría originales, contando registros sin categoría. El valor nulo aparece en 3,471 ofertas activas.
+En la consulta consolidada se encontraron 61 valores de categoría originales, contando registros sin categoría. El valor nulo aparece en 3,473 ofertas activas.
 
 Ejemplos de categorías y subcategorías reales:
 - COMPUTADORAS / NOTEBOOK
@@ -180,7 +180,7 @@ La extracción debe clasificar cada campo antes de normalizarlo: identidad, téc
 
 ## 12. Brechas que requieren diseño
 
-1. Identidad maestra para las 13,472 ofertas, incluyendo Ingram.
+1. Identidad maestra para las 13,476 ofertas, incluyendo Ingram.
 2. Taxonomía única y mapeo de categorías de origen.
 3. Diccionario de atributos tipados y filtros por subcategoría.
 4. Evidencia por campo y vínculo con maestro.
