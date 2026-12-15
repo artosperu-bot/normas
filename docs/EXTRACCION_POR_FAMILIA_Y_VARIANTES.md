@@ -1,0 +1,23 @@
+# Extracción por lotes, familias y PN regionales — v1.4
+
+Objetivo: investigar muchos productos con una sola extracción de cada fuente oficial, no repetir el trabajo por país, proveedor ni PN. Mantener exactamente dos roles disponibles; no agregar un agente de homologación.
+
+## Tres niveles separados
+- **Familia/plataforma**: conjunto de modelos que comparte documentación oficial. Agrupar para descubrir fuentes y extraer una tabla/Excel/PDF/JSON una vez. El nombre parecido no demuestra equivalencia.
+- **Variante técnica/visual**: subconjunto de datos que puede reutilizarse por campo cuando documentación oficial prueba que aplica al PN solicitado. Una foto de chasis común puede aplicar aunque cambien CPU o RAM; revisar generación, color, puertos visibles, teclado, accesorios y vista. Registrar enlace oficial, relación con el PN y alcance; si incierto, variant_verified=false. El hash identifica el archivo, no el producto.
+- **Identidad comercial regional**: conservar PN original, sufijo, país, GTIN, configuración, presentación y evidencia propios. No fusionar maestros ni ofertas. PN distintos pueden ser técnicamente equivalentes; demostrar mediante tabla oficial que vincula ambos PN o documentación oficial explícita de equivalencia. Compartir solo los campos que la evidencia cubra. No inferir equivalencia por quitar sufijos ni por coincidencia de nombres.
+
+## Flujo obligatorio y eficiente
+1. Leer Excel autorizado de marcas/fuentes, AGENTS.md y Skill asignada; sistema entrega banco/pendientes sanitizados. Consultar resultados previos y almacenamiento antes de abrir web.
+2. Agrupar PN asignados por fabricante y familia candidata. Buscar catálogo oficial, descarga de Excel/CSV, PSREF, ficha PDF, HTML estructurado, JSON-LD o recursos públicos observados en el sitio oficial. Inspeccionar galerías y CDN reales; no adivinar rutas ni acceder a recursos privados. Usar TinyFish/buscador/navegador solo cuando extracción autorizada directa no resuelva; no eludir restricciones.
+3. Extraer por lote y conservar la fuente una sola vez. Indexar cada fila por PN completo. Un documento de familia puede respaldar características comunes de múltiples PN si declara su alcance; indicar fuente por campo. Si se encuentra solo un PN de otro país, registrar como referencia secundaria de familia cuando no hay vínculo documentado; no afirmar PN solicitado confirmado.
+4. Para cada PN, rellenar atributos aplicables. Datos regionales/configurables (EAN/UPC/GTIN, RAM/SSD, CPU, GPU, pantalla, teclado, idioma, OS, enchufe, tensión, revisión, garantía y bundle) necesitan evidencia específica cuando cambien entre variantes. No copiar UPC de otro país. Un GTIN válido no requiere inventar otro formato.
+5. Guardar galería por SHA-256 y URL oficial observada; vincular a cada PN autorizado mediante referencias. Si archivo ya existe con hash coincidente, no descargar ni convertir otra vez. Para imágenes de familia no confirmadas, guardar referencia con variant_verified=false y pendiente; no publicar. Mantener fuente original y WebP derivado cuando se solicite. No borrar archivos existentes.
+6. Guardar cada JSON por PN inmediatamente. Registrar faltantes; seguir al siguiente aunque falte UPC o falle una ruta. Límite de tres rutas pertinentes y un reintento transitorio; fuente compartida consultada una vez cuenta para todos los PN que cubre. Detener únicamente por cuota/autenticación/bloqueo global o falta del Excel. Reanudar parciales por campo, no reiniciar.
+7. Autovalidar evidencia, PN, tipos, unidades, referencias y checksum. Verificador opcional únicamente para conflicto/duda crítica, no para confirmar de nuevo cada ficha. No escribir SQL, precios, stock, web, ERP, ni publicar.
+
+## Ejemplo local comprobado 15/12/2026
+Banco PSREF en PC020: 128 PN, 58 etiquetas de familia, 1,295 referencias de imágenes con archivo/hash confirmado; 676 hashes únicos. 619 referencias repetidas pueden apuntar al mismo archivo sin descargar de nuevo. ThinkCentre neo 50s Gen 6: 8 PN, 48 referencias, 6 hashes únicos. Lenovo V15 G5 IRL: 8 PN, 72 referencias, 9 hashes únicos. Esto prueba reutilización del archivo; no prueba que los ocho PN sean idénticos comercialmente. No borrar originales ni marcar imágenes como verificadas por variante solo por compartir hash.
+
+## Entrega
+Conservar schemas/product-research.schema.json sin cambios; para un campo compartido usar sources.source_ids existentes y raw para alcance/evidencia concreta cuando proceda. Si identidad exacta no confirmada, PARTIAL y registrar identity.part_number pendiente; atributos comunes con alcance explícito no deben hacerse pasar por configuración confirmada. El adaptador conserva banco de archivos y registro de pendientes. Los agentes no consultan SQL directamente.
