@@ -17,3 +17,6 @@ Usar schemas/verification-patch.schema.json: request_id, result_revision de la f
 
 ## Entrada SQL / Orca v1.3
 Leer docs/CONTRATO_SQL_ORCA_V1.3.md. Revisar solo rutas de campo asignadas en el resultado y su revisión; evidencia previa o fuente autorizada. No acceder a SQL, publicar o cambiar identidad comercial. Entregar parche JSON en staging; el sistema aplica la fusión y validación.
+
+## Reutilización v1.4
+Aplicar docs/EXTRACCION_POR_FAMILIA_Y_VARIANTES.md. Verificar únicamente la equivalencia del campo o recurso cuestionado; distinguir identidad comercial, configuración y chasis. Hash igual demuestra archivo igual, no PN equivalente. No repetir lote completo.
