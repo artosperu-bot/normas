@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/artosperu-bot/normas/blob/main/schemas/agent-decision.schema.json",
+  "title": "S-TECH Agent Decision",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version","run_id","agent_name","skill_version","source","decision","evidence","attributes","safety"],
+  "properties": {
+    "schema_version": {"type":"string"},
+    "run_id": {"type":"string","minLength":1},
+    "agent_name": {"type":"string","minLength":1},
+    "skill_version": {"type":"string","minLength":1},
+    "source": {
+      "type":"object",
+      "required":["system","record_id","observed_at"],
+      "properties":{
+        "system":{"type":"string"},
+        "provider":{"type":["string","null"]},
+        "record_id":{"type":["string","integer"]},
+        "supplier_code":{"type":["string","null"]},
+        "observed_at":{"type":["string","null"],"format":"date-time"}
+      },
+      "additionalProperties":true
+    },
+    "decision": {
+      "type":"object",
+      "required":["action","status","reason","human_review_required"],
+      "properties":{
+        "action":{"enum":["LINK","CREATE_MASTER_CANDIDATE","CLASSIFY","ENRICH","IMAGE_CANDIDATE","AUDIT","NO_CHANGE","BLOCK"]},
+        "status":{"enum":["CONFIRMED","CANDIDATE","REVIEW","CONFLICT","PENDING","INVALID","ERROR"]},
+        "confidence":{"type":["number","null"],"minimum":0,"maximum":100},
+        "reason":{"type":"string","minLength":1},
+        "reason_codes":{"type":"array","items":{"type":"string"}},
+        "human_review_required":{"type":"boolean"}
+      },
+      "additionalProperties":true
+    },
+    "evidence": {
+      "type":"array",
+      "items":{
+        "type":"object",
+        "required":["type","url","official","verified_at","supports"],
+        "properties":{
+          "type":{"type":"string"},
+          "url":{"type":["string","null"],"format":"uri"},
+          "title":{"type":["string","null"]},
+          "official":{"type":"boolean"},
+          "verified_at":{"type":["string","null"],"format":"date-time"},
+          "supports":{"type":"array","items":{"type":"string"}},
+          "notes":{"type":["string","null"]}
+        },
+        "additionalProperties":true
+      }
+    },
+    "attributes": {
+      "type":"array",
+      "items":{
+        "type":"object",
+        "required":["code","raw_value","normalized_value","state"],
+        "properties":{
+          "code":{"type":"string"},
+          "raw_value":{},
+          "normalized_value":{},
+          "state":{"enum":["VERIFIED_MANUFACTURER","VERIFIED_OFFICIAL_DOCUMENT","SUPPLIER_REPORTED","INFERRED","MISSING","CONFLICT","NOT_APPLICABLE"]},
+          "unit":{"type":["string","null"]},
+          "source_url":{"type":["string","null"]},
+          "identity_critical":{"type":"boolean"}
+        },
+        "additionalProperties":true
+      }
+    },
+    "conflicts":{"type":"array","items":{"type":"object","additionalProperties":true}},
+    "proposed_changes":{"type":"array","items":{"type":"object","additionalProperties":true}},
+    "safety":{
+      "type":"object",
+      "required":["dry_run","writes_performed"],
+      "properties":{
+        "dry_run":{"const":true},
+        "writes_performed":{"const":false},
+        "pii_filtered":{"type":"boolean"},
+        "production_access":{"const":false}
+      },
+      "additionalProperties":false
+    }
+  }
+}
