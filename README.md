@@ -58,6 +58,10 @@ El stock cero no elimina identidad. El nombre parecido no demuestra equivalencia
 - [Esquema de atributos](schemas/attribute-value.schema.json)
 - [Esquema de producto maestro](schemas/product-master.schema.json)
 - [Esquema de oferta de distribuidor](schemas/supplier-offer.schema.json)
+- [Esquema de observación de stock](schemas/stock-observation.schema.json)
+- [Esquema de observación de precio](schemas/price-observation.schema.json)
+- [Esquema de evidencia](schemas/source-evidence.schema.json)
+- [Esquema de imagen](schemas/image-asset.schema.json)
 - [Ejemplo de salida](examples/agent-decision-example.json)
 - [Manifiesto de agentes](agents/manifest.json)
 
