@@ -1,0 +1,27 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"https://github.com/artosperu-bot/normas/blob/main/schemas/stock-observation.schema.json",
+  "title":"S-TECH Stock Observation",
+  "type":"object",
+  "additionalProperties":false,
+  "required":["provider","source_record_id","observed_at","raw_value","status","is_exact","is_threshold","freshness_status"],
+  "properties":{
+    "provider":{"enum":["DELTRON","COMPUDISKETT","INTCOMEX","INGRAM","IGARASHI"]},
+    "source_record_id":{"type":["string","integer"]},
+    "observed_at":{"type":"string","format":"date-time"},
+    "raw_value":{"type":["string","number","null"]},
+    "value":{"type":["number","null"],"minimum":0},
+    "operator":{"enum":["=","==",">",">=", "<","<=","UNKNOWN",null]},
+    "minimum_confirmed":{"type":["number","null"],"minimum":0},
+    "is_exact":{"type":"boolean"},
+    "is_threshold":{"type":"boolean"},
+    "status":{"enum":["EXACTO_POSITIVO","EXACTO_CERO","UMBRAL_POSITIVO","SIN_DATO","DESACTUALIZADO","CAPTURA_INCOMPLETA","ERROR","NO_APLICA"]},
+    "freshness_status":{"enum":["FRESCO","EN_RIESGO","DESACTUALIZADO","SIN_OBSERVACION","ERROR_RECIENTE"]},
+    "locations":{"type":"array","items":{"type":"object","required":["raw_location"],"properties":{"raw_location":{"type":"string"},"city":{"type":["string","null"]},"region":{"type":["string","null"]},"quantity":{"type":["number","null"]},"is_exact":{"type":["boolean","null"]}},"additionalProperties":true}},
+    "cycle_id":{"type":["string","integer","null"]},
+    "capture_complete":{"type":"boolean"},
+    "last_valid_observation_at":{"type":["string","null"],"format":"date-time"},
+    "error_code":{"type":["string","null"]},
+    "error_detail":{"type":["string","null"]}
+  }
+}
