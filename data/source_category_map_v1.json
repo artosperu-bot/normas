@@ -3,34 +3,274 @@
   "status": "hint_only_requires_product_validation",
   "rule": "Ninguna categoria de origen autoriza una reclasificacion masiva sin revisar producto, nombre, PN y atributos.",
   "mappings": [
-    {"source":["ALMACENAMIENTO","Almacenamiento"],"candidate":"ALMACENAMIENTO","exceptions":["MEMORIA_RAM -> COMPONENTES","TINTA/TONER -> CONSUMIBLES","CABLE/ACCESORIO -> PERIFERICOS_ACCESORIOS"]},
-    {"source":["MEMORIAS"],"candidate":"PENDIENTE","rule":"RAM -> COMPONENTES; USB/SD -> ALMACENAMIENTO"},
-    {"source":["COMPONENTES","Componentes Informáticos"],"candidate":"COMPONENTES"},
-    {"source":["COMPUTADORAS","Computadores"],"candidate":"COMPUTADORAS","exceptions":["TABLET -> MOVILES_WEARABLES segun decision canonica"]},
-    {"source":["REDES","Redes","COMUNICACIONES","Comunicaciones"],"candidate":"REDES_COMUNICACIONES","exceptions":["VIDEOCONFERENCIA -> AUDIO_VIDEO si funcion principal audiovisual"]},
-    {"source":["MONITORES","Monitores"],"candidate":"MONITORES_PANTALLAS"},
-    {"source":["Monitores & Proyectores"],"candidate":"PENDIENTE","rule":"MONITOR/PANTALLA -> MONITORES_PANTALLAS; PROYECTOR -> PROYECCION"},
-    {"source":["IMPRESION","Impresoras y Escáneres"],"candidate":"IMPRESION_DIGITALIZACION","exceptions":["TINTA/TONER/RIBBON -> CONSUMIBLES"]},
-    {"source":["Consumibles y Media"],"candidate":"PENDIENTE","rule":"Tinta/toner/papel -> CONSUMIBLES; USB/SD/medios digitales -> ALMACENAMIENTO"},
-    {"source":["REPUESTOS"],"candidate":"REPUESTOS","rule":"Exigir compatibilidad documentada y diferenciar accesorio generico."},
-    {"source":["ACC. DE COMPUTO","ACCESORIOS","Accesorios para Computadores","Periféricos","Accesorios de Computadores","Accesorios para Computadores"],"candidate":"PERIFERICOS_ACCESORIOS","rule":"Reclasificar por funcion concreta."},
-    {"source":["ACC. GAMING","GAMING"],"candidate":"PENDIENTE","rule":"Consola/juego -> GAMING; mouse/teclado/headset -> PERIFERICOS_ACCESORIOS con uso=GAMING."},
-    {"source":["Audio y Video","AUDIO","VIDEO","EQUIPOS TV Y VIDEO","ACC. DE TV Y VIDEO"],"candidate":"PENDIENTE","rule":"Audio -> AUDIO_VIDEO; monitor/TV -> MONITORES_PANTALLAS; proyector -> PROYECCION."},
-    {"source":["Vigilancia de Video","SEGURIDAD","CAMARAS","Control de Acceso","Seguridad y Automatización","Intrusión","Incendio"],"candidate":"SEGURIDAD_ELECTRONICA","rule":"Conservar subtipo: CCTV, acceso, intrusión o detección de incendio."},
-    {"source":["CELULARES","Celulares","Tecnología Portátil"],"candidate":"MOVILES_WEARABLES","rule":"Trackers -> TRACKER; accesorios -> subcategoria segun funcion."},
-    {"source":["ENERGIA","RESPALDO DE ENERGÍA","Protección de Poder","REGULADOR","PROTECCIÓN"],"candidate":"ENERGIA","rule":"Distinguir UPS, AVR, protector, batería y power bank."},
-    {"source":["Proyectores"],"candidate":"PROYECCION"},
-    {"source":["SERVIDORES"],"candidate":"COMPUTADORAS","rule":"Subcategoria SERVIDOR."},
-    {"source":["SOFTWARE","Software"],"candidate":"SOFTWARE_LICENCIAS"},
-    {"source":["SERVICIOS"],"candidate":"SERVICIOS"},
-    {"source":["PUNTOS DE VENTA","Puntos de Venta"],"candidate":"PUNTOS_VENTA"},
-    {"source":["MUEBLES","Muebles"],"candidate":"MUEBLES_OFICINA"},
-    {"source":["Maletines","MALETIN","MOCHILA","FUNDA"],"candidate":"PERIFERICOS_ACCESORIOS","rule":"Distinguir mochila, maletin, funda y protector."},
-    {"source":["Electrodomésticos"],"candidate":"ELECTRODOMESTICOS_VARIOS"},
-    {"source":["MERCHANDISING","REGALOS DE IMP"],"candidate":"MERCHANDISING"},
-    {"source":["DATOS INVALIDOS"],"candidate":"PENDIENTE","rule":"Cuarentena; no publicar ni fusionar."},
-    {"source":["OTROS ACC. DE COMP.","ACC. GENÉRICOS"],"candidate":"PENDIENTE","rule":"Identificar el artículo antes de clasificar."},
-    {"source":["ACC. P/NOTEBOOK","ACC. P/TABLET","ACC. P/SMARTPHONE"],"candidate":"PERIFERICOS_ACCESORIOS","rule":"Puede ir a ACCESORIO_MOVIL cuando corresponda."},
-    {"source":["(NULL)"],"candidate":"PENDIENTE","rule":"Motivo obligatorio; nunca inventar categoria."}
+    {
+      "source": [
+        "ALMACENAMIENTO",
+        "Almacenamiento"
+      ],
+      "candidate": "ALMACENAMIENTO",
+      "exceptions": [
+        "MEMORIA_RAM -> COMPONENTES",
+        "TINTA/TONER -> CONSUMIBLES",
+        "CABLE/ACCESORIO -> PERIFERICOS_ACCESORIOS"
+      ]
+    },
+    {
+      "source": [
+        "MEMORIAS"
+      ],
+      "candidate": "PENDIENTE",
+      "rule": "RAM -> COMPONENTES; USB/SD -> ALMACENAMIENTO"
+    },
+    {
+      "source": [
+        "COMPONENTES",
+        "Componentes Informáticos"
+      ],
+      "candidate": "COMPONENTES"
+    },
+    {
+      "source": [
+        "COMPUTADORAS",
+        "Computadores"
+      ],
+      "candidate": "COMPUTADORAS",
+      "exceptions": [
+        "TABLET -> MOVILES_WEARABLES segun decision canonica"
+      ]
+    },
+    {
+      "source": [
+        "REDES",
+        "Redes",
+        "COMUNICACIONES",
+        "Comunicaciones"
+      ],
+      "candidate": "REDES_COMUNICACIONES",
+      "exceptions": [
+        "VIDEOCONFERENCIA -> AUDIO_VIDEO si funcion principal audiovisual"
+      ]
+    },
+    {
+      "source": [
+        "MONITORES",
+        "Monitores"
+      ],
+      "candidate": "MONITORES_PANTALLAS"
+    },
+    {
+      "source": [
+        "Monitores & Proyectores"
+      ],
+      "candidate": "PENDIENTE",
+      "rule": "MONITOR/PANTALLA -> MONITORES_PANTALLAS; PROYECTOR -> PROYECCION"
+    },
+    {
+      "source": [
+        "IMPRESION",
+        "Impresoras y Escáneres"
+      ],
+      "candidate": "IMPRESION_DIGITALIZACION",
+      "exceptions": [
+        "TINTA/TONER/RIBBON -> CONSUMIBLES"
+      ]
+    },
+    {
+      "source": [
+        "Consumibles y Media"
+      ],
+      "candidate": "PENDIENTE",
+      "rule": "Tinta/toner/papel -> CONSUMIBLES; USB/SD/medios digitales -> ALMACENAMIENTO"
+    },
+    {
+      "source": [
+        "REPUESTOS"
+      ],
+      "candidate": "REPUESTOS",
+      "rule": "Exigir compatibilidad documentada y diferenciar accesorio generico."
+    },
+    {
+      "source": [
+        "ACC. DE COMPUTO",
+        "ACCESORIOS",
+        "Accesorios para Computadores",
+        "Periféricos",
+        "Accesorios para Computadores"
+      ],
+      "candidate": "PERIFERICOS_ACCESORIOS",
+      "rule": "Reclasificar por funcion concreta."
+    },
+    {
+      "source": [
+        "ACC. GAMING",
+        "GAMING"
+      ],
+      "candidate": "PENDIENTE",
+      "rule": "Consola/juego -> GAMING; mouse/teclado/headset -> PERIFERICOS_ACCESORIOS con uso=GAMING."
+    },
+    {
+      "source": [
+        "Audio y Video",
+        "AUDIO",
+        "VIDEO",
+        "EQUIPOS TV Y VIDEO",
+        "ACC. DE TV Y VIDEO"
+      ],
+      "candidate": "PENDIENTE",
+      "rule": "Audio -> AUDIO_VIDEO; monitor/TV -> MONITORES_PANTALLAS; proyector -> PROYECCION."
+    },
+    {
+      "source": [
+        "Vigilancia de Video",
+        "SEGURIDAD",
+        "CAMARAS",
+        "Control de Acceso",
+        "Seguridad y Automatización",
+        "Intrusión",
+        "Incendio"
+      ],
+      "candidate": "SEGURIDAD_ELECTRONICA",
+      "rule": "Conservar subtipo: CCTV, acceso, intrusión o detección de incendio."
+    },
+    {
+      "source": [
+        "CELULARES",
+        "Celulares",
+        "Tecnología Portátil"
+      ],
+      "candidate": "MOVILES_WEARABLES",
+      "rule": "Trackers -> TRACKER; accesorios -> subcategoria segun funcion."
+    },
+    {
+      "source": [
+        "ENERGIA",
+        "RESPALDO DE ENERGÍA",
+        "Protección de Poder",
+        "REGULADOR",
+        "PROTECCIÓN"
+      ],
+      "candidate": "ENERGIA",
+      "rule": "Distinguir UPS, AVR, protector, batería y power bank."
+    },
+    {
+      "source": [
+        "Proyectores"
+      ],
+      "candidate": "PROYECCION"
+    },
+    {
+      "source": [
+        "SERVIDORES"
+      ],
+      "candidate": "COMPUTADORAS",
+      "rule": "Subcategoria SERVIDOR."
+    },
+    {
+      "source": [
+        "SOFTWARE",
+        "Software"
+      ],
+      "candidate": "SOFTWARE_LICENCIAS"
+    },
+    {
+      "source": [
+        "SERVICIOS"
+      ],
+      "candidate": "SERVICIOS"
+    },
+    {
+      "source": [
+        "PUNTOS DE VENTA",
+        "Puntos de Venta"
+      ],
+      "candidate": "PUNTOS_VENTA"
+    },
+    {
+      "source": [
+        "MUEBLES",
+        "Muebles"
+      ],
+      "candidate": "MUEBLES_OFICINA"
+    },
+    {
+      "source": [
+        "Maletines",
+        "MALETIN",
+        "MOCHILA",
+        "FUNDA"
+      ],
+      "candidate": "PERIFERICOS_ACCESORIOS",
+      "rule": "Distinguir mochila, maletin, funda y protector."
+    },
+    {
+      "source": [
+        "Electrodomésticos"
+      ],
+      "candidate": "ELECTRODOMESTICOS_VARIOS"
+    },
+    {
+      "source": [
+        "MERCHANDISING",
+        "REGALOS DE IMP"
+      ],
+      "candidate": "MERCHANDISING"
+    },
+    {
+      "source": [
+        "DATOS INVALIDOS"
+      ],
+      "candidate": "PENDIENTE",
+      "rule": "Cuarentena; no publicar ni fusionar."
+    },
+    {
+      "source": [
+        "OTROS ACC. DE COMP.",
+        "ACC. GENÉRICOS"
+      ],
+      "candidate": "PENDIENTE",
+      "rule": "Identificar el artículo antes de clasificar."
+    },
+    {
+      "source": [
+        "ACC. P/NOTEBOOK",
+        "ACC. P/TABLET",
+        "ACC. P/SMARTPHONE"
+      ],
+      "candidate": "PERIFERICOS_ACCESORIOS",
+      "rule": "Puede ir a ACCESORIO_MOVIL cuando corresponda."
+    },
+    {
+      "source": [
+        "(NULL)"
+      ],
+      "candidate": "PENDIENTE",
+      "rule": "Motivo obligatorio; nunca inventar categoria."
+    },
+    {
+      "source": [
+        "SERVIDORES"
+      ],
+      "candidate": "SERVIDORES_DATACENTER",
+      "rule": "Subcategorías de servidor, almacenamiento empresarial, racks y datacenter."
+    },
+    {
+      "source": [
+        "Cámaras & Videocámaras"
+      ],
+      "candidate": "PENDIENTE",
+      "rule": "Webcam/videocámara de consumo -> AUDIO_VIDEO; CCTV/seguridad -> SEGURIDAD_ELECTRONICA."
+    },
+    {
+      "source": [
+        "Videojuegos"
+      ],
+      "candidate": "GAMING"
+    },
+    {
+      "source": [
+        "REGALOS DE IMP"
+      ],
+      "candidate": "MERCHANDISING"
+    }
   ]
 }
