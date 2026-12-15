@@ -1,0 +1,26 @@
+{
+  "schema_version":"1.0-draft",
+  "status":"propuesta_para_validacion",
+  "allowed_sources":["official_manufacturer_product_page","official_manufacturer_asset_library","official_manufacturer_support_portal"],
+  "blocked_sources":["marketplace","seller_listing","unknown_image_host","similar_model_image","generated_product_render"],
+  "variant_checks":["manufacturer","manufacturer_part_number","model","capacity","color","revision","region_if_applicable"],
+  "output":{
+    "format":"WEBP",
+    "max_width_px":1200,
+    "max_height_px":1200,
+    "preserve_aspect_ratio":true,
+    "no_distortion":true,
+    "no_watermark":true,
+    "deduplicate_by_sha256":true,
+    "preserve_source_url_and_original":true
+  },
+  "gallery_targets":{
+    "laptop":{"min":4,"max":6},
+    "desktop_mini_pc":{"min":3,"max":5},
+    "monitor_printer":{"min":3,"max":5},
+    "components":{"min":3,"max":5},
+    "accessories":{"min":2,"max":4}
+  },
+  "target_is_not_permission_to_use_non_official_assets":true,
+  "if_official_assets_are_insufficient":"Use only verified official images and report the shortfall."
+}
