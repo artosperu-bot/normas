@@ -12,6 +12,7 @@ Comprobar que las ofertas representan la misma configuración vendible, no solo 
 - docs/IDENTIDAD_VARIANTES_Y_DUPLICADOS.md
 - docs/TAXONOMIA_Y_ATRIBUTOS_V1.0.md
 - data/attribute_dictionary_v1.json
+- data/identity_rules_v1.json
 
 ## Procedimiento
 1. Identificar categoría/subcategoría o dejarla pendiente.
