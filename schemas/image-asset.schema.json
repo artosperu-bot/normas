@@ -1,0 +1,27 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"https://github.com/artosperu-bot/normas/blob/main/schemas/image-asset.schema.json",
+  "title":"S-TECH Product Image Asset",
+  "type":"object",
+  "additionalProperties":false,
+  "required":["manufacturer_part_number","source_url","official_source","variant_verified","view_type","sha256","format","status"],
+  "properties":{
+    "manufacturer_part_number":{"type":"string"},
+    "model":{"type":["string","null"]},
+    "variant":{"type":["string","null"]},
+    "source_url":{"type":"string","format":"uri"},
+    "source_host":{"type":["string","null"]},
+    "official_source":{"const":true},
+    "variant_verified":{"const":true},
+    "view_type":{"enum":["FRONT","BACK","SIDE","PORTS","DETAIL","PACKAGING","LIFESTYLE","OTHER"]},
+    "sha256":{"type":"string","pattern":"^[a-fA-F0-9]{64}$"},
+    "width_px":{"type":"integer","minimum":1,"maximum":1200},
+    "height_px":{"type":"integer","minimum":1,"maximum":1200},
+    "format":{"const":"WEBP"},
+    "optimized_url":{"type":["string","null"],"format":"uri"},
+    "source_original_url":{"type":"string","format":"uri"},
+    "verified_at":{"type":["string","null"],"format":"date-time"},
+    "status":{"enum":["VERIFIED","PENDING","REJECTED","DUPLICATE","DOWNLOAD_ERROR"]},
+    "rejection_reason":{"type":["string","null"]}
+  }
+}
