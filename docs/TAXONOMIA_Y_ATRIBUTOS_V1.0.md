@@ -270,7 +270,7 @@ Los siguientes valores aparecen en las fuentes y sirven como pistas iniciales:
 | CELULARES / Celulares / Tecnología Portátil | Dispositivos móviles y wearables | Trackers → wearables |
 | ENERGIA / RESPALDO DE ENERGÍA / Protección de Poder / REGULADOR / PROTECCIÓN | Energía | Distinguir UPS, AVR, batería y protector |
 | Proyectores | Proyección | No monitor |
-| SERVIDORES | Computadoras o Servidores y datacenter | Definir subcategoría específica |
+| SERVIDORES | Servidores y datacenter | Definir subcategoría específica |
 | SOFTWARE / Software | Software y licencias | Separar licencia y suscripción |
 | SERVICIOS | Servicios | No inventar stock físico |
 | PUNTOS DE VENTA / Puntos de Venta | Puntos de venta | Mantener tipo POS |
