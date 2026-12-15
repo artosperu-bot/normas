@@ -1,18 +1,142 @@
 {
   "manifest_version": "1.0-draft",
   "repository": "artosperu-bot/normas",
-  "global_instructions": ["AGENTS.md","docs/ESPECIFICACION_FUNCIONAL_CATALOGO_V1.0.md","docs/SEGURIDAD_PRIVACIDAD_Y_OPERACION.md"],
+  "global_instructions": [
+    "AGENTS.md",
+    "docs/ESPECIFICACION_FUNCIONAL_CATALOGO_V1.0.md",
+    "docs/SEGURIDAD_PRIVACIDAD_Y_OPERACION.md"
+  ],
   "default_mode": "READ_ONLY_DRY_RUN",
   "output_schema": "schemas/agent-decision.schema.json",
   "agents": [
-    {"id":"catalog_orchestrator","name":"Coordinador de catálogo","skill":"skills/catalog-orchestrator/SKILL.md","reads":["docs/ARQUITECTURA_AGENTES_SKILLS.md","docs/QA_GOBERNANZA_Y_PLAN.md"],"depends_on":[],"may_write_production":false},
-    {"id":"product_identity","name":"Identidad de producto","skill":"skills/product-identity/SKILL.md","reads":["docs/IDENTIDAD_VARIANTES_Y_DUPLICADOS.md"],"depends_on":["catalog_orchestrator"],"may_write_production":false},
-    {"id":"variant_validation","name":"Validador de variantes","skill":"skills/variant-validation/SKILL.md","reads":["docs/IDENTIDAD_VARIANTES_Y_DUPLICADOS.md","docs/TAXONOMIA_Y_ATRIBUTOS_V1.0.md"],"depends_on":["product_identity"],"may_write_production":false},
-    {"id":"category_taxonomy","name":"Clasificador de catálogo","skill":"skills/category-taxonomy/SKILL.md","reads":["docs/TAXONOMIA_Y_ATRIBUTOS_V1.0.md","data/taxonomy_v1.json","data/source_category_map_v1.json"],"depends_on":["product_identity"],"may_write_production":false},
-    {"id":"manufacturer_research","name":"Investigador de fabricante","skill":"skills/manufacturer-research/SKILL.md","reads":["docs/FUENTES_EVIDENCIA_IMAGENES_Y_SEO.md"],"depends_on":["product_identity"],"may_write_production":false},
-    {"id":"technical_specs","name":"Extractor de especificaciones","skill":"skills/technical-specs/SKILL.md","reads":["docs/TAXONOMIA_Y_ATRIBUTOS_V1.0.md","data/attribute_dictionary_v1.json"],"depends_on":["category_taxonomy","manufacturer_research"],"may_write_production":false},
-    {"id":"official_images","name":"Curador de imágenes oficiales","skill":"skills/official-images/SKILL.md","reads":["docs/FUENTES_EVIDENCIA_IMAGENES_Y_SEO.md"],"depends_on":["product_identity","manufacturer_research"],"may_write_production":false},
-    {"id":"stock_price_integrity","name":"Integridad de stock y precio","skill":"skills/stock-price-integrity/SKILL.md","reads":["docs/OFERTAS_STOCK_PRECIOS_Y_ABASTECIMIENTO.md"],"depends_on":["catalog_orchestrator"],"may_write_production":false},
-    {"id":"catalog_qa","name":"Auditor QA","skill":"skills/catalog-qa/SKILL.md","reads":["docs/QA_GOBERNANZA_Y_PLAN.md","docs/ARQUITECTURA_DATOS_ACTUAL_Y_BRECHAS.md"],"depends_on":["product_identity","variant_validation","category_taxonomy","manufacturer_research","technical_specs","official_images","stock_price_integrity"],"may_write_production":false}
+    {
+      "id": "catalog_orchestrator",
+      "name": "Coordinador de catálogo",
+      "skill": "skills/catalog-orchestrator/SKILL.md",
+      "reads": [
+        "docs/ARQUITECTURA_AGENTES_SKILLS.md",
+        "docs/QA_GOBERNANZA_Y_PLAN.md",
+        "docs/DECISIONES_BASE_V1.0.md"
+      ],
+      "depends_on": [],
+      "may_write_production": false
+    },
+    {
+      "id": "product_identity",
+      "name": "Identidad de producto",
+      "skill": "skills/product-identity/SKILL.md",
+      "reads": [
+        "docs/IDENTIDAD_VARIANTES_Y_DUPLICADOS.md",
+        "data/identity_rules_v1.json",
+        "data/brand_aliases_v1.json"
+      ],
+      "depends_on": [
+        "catalog_orchestrator"
+      ],
+      "may_write_production": false
+    },
+    {
+      "id": "variant_validation",
+      "name": "Validador de variantes",
+      "skill": "skills/variant-validation/SKILL.md",
+      "reads": [
+        "docs/IDENTIDAD_VARIANTES_Y_DUPLICADOS.md",
+        "docs/TAXONOMIA_Y_ATRIBUTOS_V1.0.md",
+        "data/attribute_dictionary_v1.json",
+        "data/identity_rules_v1.json"
+      ],
+      "depends_on": [
+        "product_identity"
+      ],
+      "may_write_production": false
+    },
+    {
+      "id": "category_taxonomy",
+      "name": "Clasificador de catálogo",
+      "skill": "skills/category-taxonomy/SKILL.md",
+      "reads": [
+        "docs/TAXONOMIA_Y_ATRIBUTOS_V1.0.md",
+        "data/taxonomy_v1.json",
+        "data/source_category_map_v1.json",
+        "data/filter_profiles_v1.json"
+      ],
+      "depends_on": [
+        "product_identity"
+      ],
+      "may_write_production": false
+    },
+    {
+      "id": "manufacturer_research",
+      "name": "Investigador de fabricante",
+      "skill": "skills/manufacturer-research/SKILL.md",
+      "reads": [
+        "docs/FUENTES_EVIDENCIA_IMAGENES_Y_SEO.md"
+      ],
+      "depends_on": [
+        "product_identity"
+      ],
+      "may_write_production": false
+    },
+    {
+      "id": "technical_specs",
+      "name": "Extractor de especificaciones",
+      "skill": "skills/technical-specs/SKILL.md",
+      "reads": [
+        "docs/TAXONOMIA_Y_ATRIBUTOS_V1.0.md",
+        "data/attribute_dictionary_v1.json"
+      ],
+      "depends_on": [
+        "category_taxonomy",
+        "manufacturer_research"
+      ],
+      "may_write_production": false
+    },
+    {
+      "id": "official_images",
+      "name": "Curador de imágenes oficiales",
+      "skill": "skills/official-images/SKILL.md",
+      "reads": [
+        "docs/FUENTES_EVIDENCIA_IMAGENES_Y_SEO.md",
+        "data/image_policy_v1.json"
+      ],
+      "depends_on": [
+        "product_identity",
+        "manufacturer_research"
+      ],
+      "may_write_production": false
+    },
+    {
+      "id": "stock_price_integrity",
+      "name": "Integridad de stock y precio",
+      "skill": "skills/stock-price-integrity/SKILL.md",
+      "reads": [
+        "docs/OFERTAS_STOCK_PRECIOS_Y_ABASTECIMIENTO.md",
+        "data/stock_price_rules_v1.json"
+      ],
+      "depends_on": [
+        "catalog_orchestrator"
+      ],
+      "may_write_production": false
+    },
+    {
+      "id": "catalog_qa",
+      "name": "Auditor QA",
+      "skill": "skills/catalog-qa/SKILL.md",
+      "reads": [
+        "docs/QA_GOBERNANZA_Y_PLAN.md",
+        "docs/ARQUITECTURA_DATOS_ACTUAL_Y_BRECHAS.md",
+        "schemas/agent-decision.schema.json"
+      ],
+      "depends_on": [
+        "product_identity",
+        "variant_validation",
+        "category_taxonomy",
+        "manufacturer_research",
+        "technical_specs",
+        "official_images",
+        "stock_price_integrity"
+      ],
+      "may_write_production": false
+    }
   ]
 }
