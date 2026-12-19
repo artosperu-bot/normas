@@ -159,3 +159,6 @@ Los costos de mayorista no son precios de venta. La fórmula de precio web, marg
 - Distinguir error de autenticación, timeout, respuesta incompleta, parser, datos inválidos y cambio de estructura.
 - Registrar ciclo, proveedor, objetivo, timestamp y diagnóstico.
 - Reprocesar solo cuando exista corrección y no interferir con una captura en curso.
+
+## 11. Elegibilidad técnica de ofertas (v1.5)
+Aplicar [norma vigente](ELEGIBILIDAD_CATALOGO_TECNICO_V1.5.md) al preparar investigación y proyecciones técnicas. Excluir SKU promocionales y bundles del distribuidor; no borrar ofertas, modificar stock/precio ni confundir descuento normal con combo comercial. La exclusión técnica no es una orden de despublicación ni modificación comercial.

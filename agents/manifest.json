@@ -1,11 +1,12 @@
 {
-  "manifest_version": "1.4",
+  "manifest_version": "1.5",
   "mode": "RESEARCH_ONLY",
   "global_instructions": [
     "AGENTS.md",
     "docs/INVESTIGACION_LIGERA_V1.1.md",
     "docs/CONTRATO_SQL_ORCA_V1.3.md",
-    "docs/EXTRACCION_POR_FAMILIA_Y_VARIANTES.md"
+    "docs/EXTRACCION_POR_FAMILIA_Y_VARIANTES.md",
+    "docs/ELEGIBILIDAD_CATALOGO_TECNICO_V1.5.md"
   ],
   "external_input": {
     "filename": "STECH_Marcas_Activas_Fuentes.xlsx",
@@ -70,5 +71,20 @@
     "asset_deduplication": "sha256",
     "save_each_partial": true,
     "stop_only_global_blocker": true
+  },
+  "catalog_eligibility": {
+    "policy": "docs/ELEGIBILIDAD_CATALOGO_TECNICO_V1.5.md",
+    "enforced_by": "system",
+    "exclude_distributor_promotions": true,
+    "exclude_distributor_bundle": true,
+    "preserve_source_history": true,
+    "stock_priority_windows_days": [
+      1,
+      7,
+      30
+    ],
+    "never_treat_unknown_stock_as_zero": true,
+    "agent_decides_eligibility": false,
+    "runtime_validation_required": true
   }
 }

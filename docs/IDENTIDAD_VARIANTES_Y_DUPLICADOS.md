@@ -144,3 +144,6 @@ La firma facilita detectar cambios, pero no sustituye GTIN/PN ni la evidencia of
 - conflicto entre título y ficha oficial.
 
 Cada caso debe generar una decisión explicada y reproducible.
+
+## 9. Elegibilidad técnica (v1.5)
+Distinguir identidad de elegibilidad: las promociones y bundles del distribuidor se conservan en origen pero no pertenecen al catálogo técnico utilizable ni a tareas de investigación; ver [norma vigente](ELEGIBILIDAD_CATALOGO_TECNICO_V1.5.md). Un kit de fabricante con PN propio oficial puede ser candidato independiente; jamás homologar a su unidad individual. Mantener elegible un maestro si tiene una oferta normal de la misma variante confirmada.

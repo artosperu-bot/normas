@@ -25,3 +25,6 @@ Para Lenovo, leer docs/METODOS_EXTRACCION_LENOVO_PSREF.md. El sistema consulta b
 
 ## Extracción por lotes y variantes regionales v1.4
 Leer docs/EXTRACCION_POR_FAMILIA_Y_VARIANTES.md. Agrupar por familia y reutilizar fuentes, atributos comunes demostrados e imágenes por hash; conservar PN y GTIN regionales exactos. El alcance de evidencia manda, no el parecido. Guardar cada parcial y continuar; una falla individual no detiene el lote.
+
+## Elegibilidad y catálogo técnico v1.5 (obligatorio)
+Leer docs/ELEGIBILIDAD_CATALOGO_TECNICO_V1.5.md antes de preparar, aceptar, investigar, consolidar o consumir tareas técnicas. El sistema excluye promociones, combos de distribuidor y `_BUNDLE`, incluido Ingram, sin borrar histórico ni ofertas normales del mismo maestro. Priorizar stock positivo reciente y recuperar solo atributos pendientes de perfiles maestros V3. No confundir REPORTED con VERIFIED, MISSING con cero, ni perfil definido con ficha completa. Los agentes no deciden elegibilidad ni escriben SQL. No autoriza promoción a producción.

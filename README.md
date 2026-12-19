@@ -1,6 +1,6 @@
 # S-TECH — Normas de investigación de productos
 
-**Versión operativa 1.1 — 15/12/2026.** Alcance vigente: obtener información de productos desde las fuentes del Excel entregado por S-TECH. Sustituye el flujo de nueve agentes de v1.0. Los documentos anteriores se conservan como referencias históricas/técnicas; no son tareas adicionales.
+**Versión operativa 1.5 — 19/12/2026.** Alcance vigente: obtener información de productos desde las fuentes del Excel entregado por S-TECH. Sustituye el flujo de nueve agentes de v1.0. Los documentos anteriores se conservan como referencias históricas/técnicas; no son tareas adicionales.
 
 ## Operación vigente
 
@@ -20,3 +20,6 @@ No corresponde a estos agentes homologar ofertas, administrar maestros, clasific
 
 ## Integración SQL y Orca v1.3
 [Contrato de lectura, preparación de tareas y staging](docs/CONTRATO_SQL_ORCA_V1.3.md). Dos roles únicamente; el adaptador SQL autorizado prepara tareas y el sistema guarda resultados validados. Pendiente integrar y probar runtime; no autoriza cambios de producción.
+
+## Elegibilidad y catálogo técnico v1.5
+[Norma obligatoria](docs/ELEGIBILIDAD_CATALOGO_TECNICO_V1.5.md): exclusión de promociones de distribuidor y bundles, investigación incremental por stock y atributos, perfiles maestros V3, calidad y consumo técnico. El sistema conserva historial y ofertas normales; no implica despliegue ni autorización productiva.
