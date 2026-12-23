@@ -86,5 +86,20 @@
     "never_treat_unknown_stock_as_zero": true,
     "agent_decides_eligibility": false,
     "runtime_validation_required": true
+  },
+  "operating_policy": {
+    "version": "2.0",
+    "mode": "RESEARCH_TO_AUTHORIZED_SQL",
+    "instructions": [
+      "AGENTS.md",
+      "docs/INVESTIGACION_SQL_DIRECTA_V2.0.md",
+      "docs/FUENTES_MASIVAS_MULTIMARCA.md"
+    ],
+    "technical_sql_writes": "only_authorized_existing_consumer",
+    "preferred_destination": "existing_technical_sql",
+    "json_artifacts": "not_required_except_legacy_transport_or_recovery",
+    "source_registry": "validated_authorized_sources_or_existing_bank",
+    "runtime_activation": "verify_existing_consumer_before_activation",
+    "image_mode": "verified_asset_reference"
   }
 }

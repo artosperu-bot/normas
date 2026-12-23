@@ -1,5 +1,8 @@
 # Orquestación ligera v1.2
 
+> **Actualización 23/12/2026 (v2.0):** El flujo vigente es [Investigación directa a SQL](INVESTIGACION_SQL_DIRECTA_V2.0.md). Las instrucciones de salida JSON obligatoria, bloqueo por Excel y staging de v1.x se aplican solo al runtime legacy. El destino preferido es el consumidor técnico autorizado existente, no SQL arbitrario desde el agente; se mantienen identidad, permisos, validaciones, reservas y restricciones comerciales. No eliminar contratos anteriores.
+
+
 Sin agente coordinador adicional. El código del sistema principal asigna trabajos; solo existen dos roles de IA. El archivo Excel entregado debe verificarse contra el SHA-256 del manifiesto al cargarlo; si falta o cambia, bloquear y solicitar versión autorizada. Su hoja Fuentes provee rutas por marca y las búsquedas son mecanismos de descubrimiento, no evidencia. Alias de la hoja Marcas activas sirven para encontrar rutas, no para confirmar identidad.
 
 ## Asignación y deduplicación

@@ -1,4 +1,7 @@
 # Contrato SQL y Orca — v1.3
+
+> **Actualización 23/12/2026 (v2.0):** El flujo vigente es [Investigación directa a SQL](INVESTIGACION_SQL_DIRECTA_V2.0.md). Las instrucciones de salida JSON obligatoria, bloqueo por Excel y staging de v1.x se aplican solo al runtime legacy. El destino preferido es el consumidor técnico autorizado existente, no SQL arbitrario desde el agente; se mantienen identidad, permisos, validaciones, reservas y restricciones comerciales. No eliminar contratos anteriores.
+
 Vigente para PC020 / DB_DISTRIBUIDORES. Complementa INVESTIGACION_LIGERA_V1.1 y ORQUESTACION_V1.2. No añade roles. Basado en la auditoría SQL del 15/12/2026; comprobar metadatos reales antes de integrar. La publicación de este contrato no implica despliegue.
 
 ## Responsabilidades

@@ -1,44 +1,11 @@
 ---
 name: official-images
-description: Localiza, verifica y prepara imágenes oficiales de fabricante para la variante exacta de un producto. Usar al completar galerías o auditar imágenes de catálogo.
+description: Use when collecting, validating or filling missing official product images for S-TECH.
 ---
+# Imágenes oficiales v2.0
 
-# Skill: official-images
+Leer la sección de imágenes en docs/INVESTIGACION_SQL_DIRECTA_V2.0.md y la política data/image_policy_v1.json.
 
-## Objetivo
-Construir galerías precisas y útiles sin fotografías equivocadas ni fuentes no autorizadas.
+Banco local primero; galería o biblioteca oficial por familia, PN/variante exacta. Reutilizar bytes por SHA-256 si ya están disponibles, no inferir variante por hash. Validar URL real y página de origen, licencia/procedencia, MIME, decodificación, dimensiones, vista y relación inequívoca con chasis/color/revisión. Original autorizado y WebP hasta 1200 × 1200 (cuando aplique), proporción intacta, sin alterar producto. No vendedores, marketplace, logo suelto o render generado.
 
-## Lectura obligatoria
-- docs/FUENTES_EVIDENCIA_IMAGENES_Y_SEO.md
-- docs/IDENTIDAD_VARIANTES_Y_DUPLICADOS.md
-- data/image_policy_v1.json
-
-## Procedimiento
-1. Confirmar fabricante, PN, modelo y variante.
-2. Buscar en página oficial, portal regional o repositorio oficial.
-3. Comprobar color, capacidad, revisión, región y empaque.
-4. Identificar vistas diferentes: frontal, posterior, lateral, puertos, empaque, detalle.
-5. Verificar host, URL, hash, dimensiones, formato y duplicados.
-6. Preparar WebP hasta 1200x1200 sin deformar.
-7. Mantener origen y versión optimizada.
-8. Proponer orden de galería y alt text.
-9. Reportar cuántas imágenes oficiales existen y qué vistas faltan.
-
-## Objetivos
-- laptops: 4–6;
-- desktops/mini PC: 3–5;
-- monitores/impresoras: 3–5;
-- componentes: 3–5;
-- accesorios: 2–4.
-
-Son objetivos condicionados a disponibilidad oficial. Nunca rellenar con marketplaces, fotos de vendedores, renders generados o imágenes de otro PN.
-
-## Prohibiciones
-- Marketplace prohibido.
-- No usar imágenes solo por coincidencia de nombre.
-- No duplicar la misma imagen.
-- No alterar logotipos, etiquetas ni forma del producto.
-- No publicar sin autorización.
-
-## Salida
-Galería candidata con URL oficial, PN confirmado, variante, vista, dimensiones, hash, formato, estado, orden y faltantes. No escribir producción.
+Entregar el activo y sus metadatos al consumidor técnico existente; guardar referencia comprobable y vínculo exacto en SQL. No duplicar archivos/filas ni generar fichas JSON de imágenes salvo transporte legacy. Si falta archivo o variante, pendiente; no afirmar guardado. No publicar, subir R2 o sustituir originales sin autorización.

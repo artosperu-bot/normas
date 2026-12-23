@@ -1,5 +1,8 @@
 # Elegibilidad y catálogo técnico — v1.5 (19/12/2026)
 
+> **Actualización 23/12/2026 (v2.0):** El flujo vigente es [Investigación directa a SQL](INVESTIGACION_SQL_DIRECTA_V2.0.md). Las instrucciones de salida JSON obligatoria, bloqueo por Excel y staging de v1.x se aplican solo al runtime legacy. El destino preferido es el consumidor técnico autorizado existente, no SQL arbitrario desde el agente; se mantienen identidad, permisos, validaciones, reservas y restricciones comerciales. No eliminar contratos anteriores.
+
+
 Norma obligatoria para el sistema principal, adaptadores, investigaciones, consolidación y consumo técnico S-TECH. Complementa AGENTS.md y el contrato SQL v1.3; prevalece respecto de la elegibilidad de promociones. No autoriza despliegues ni escrituras comerciales.
 
 ## 1. Exclusión de promociones del distribuidor

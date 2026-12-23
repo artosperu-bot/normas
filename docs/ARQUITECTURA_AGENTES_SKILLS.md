@@ -1,5 +1,7 @@
 # Arquitectura de agentes y Skills S-TECH
 
+> Referencia histórica v1.0. El flujo vigente v2.0 tiene solo investigador y verificador puntual; ver [norma SQL](INVESTIGACION_SQL_DIRECTA_V2.0.md). No ejecutar los nueve roles ni etapas aquí descritos.
+
 ## 1. Principio
 
 Cada agente tiene una responsabilidad acotada. El coordinador controla el flujo y los criterios, pero no aprueba ni ejecuta escrituras de producción.

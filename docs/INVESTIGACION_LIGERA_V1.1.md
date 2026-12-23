@@ -1,5 +1,8 @@
 # Investigación ligera de productos — v1.1
 
+> **Actualización 23/12/2026 (v2.0):** El flujo vigente es [Investigación directa a SQL](INVESTIGACION_SQL_DIRECTA_V2.0.md). Las instrucciones de salida JSON obligatoria, bloqueo por Excel y staging de v1.x se aplican solo al runtime legacy. El destino preferido es el consumidor técnico autorizado existente, no SQL arbitrario desde el agente; se mantienen identidad, permisos, validaciones, reservas y restricciones comerciales. No eliminar contratos anteriores.
+
+
 ## Objetivo
 El sistema principal entrega productos concretos. Los agentes únicamente investigan datos técnicos, identificadores e imágenes en fuentes de fabricante. No administran la base, no construyen catálogos paralelos y no deciden la equivalencia entre ofertas.
 

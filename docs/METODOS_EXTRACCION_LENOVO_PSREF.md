@@ -1,4 +1,7 @@
 # Métodos de extracción Lenovo PSREF — banco primero
+
+> **Actualización 23/12/2026 (v2.0):** El flujo vigente es [Investigación directa a SQL](INVESTIGACION_SQL_DIRECTA_V2.0.md). Las instrucciones de salida JSON obligatoria, bloqueo por Excel y staging de v1.x se aplican solo al runtime legacy. El destino preferido es el consumidor técnico autorizado existente, no SQL arbitrario desde el agente; se mantienen identidad, permisos, validaciones, reservas y restricciones comerciales. No eliminar contratos anteriores.
+
 Vigente para la investigación de productos; no implica autorización de publicación ni cambios SQL. Usar con CONTRATO_SQL_ORCA_V1.3.md y las dos Skills existentes.
 
 ## Prioridad de métodos (no realizar todos si uno resuelve)

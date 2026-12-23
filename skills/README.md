@@ -1,6 +1,7 @@
-# Skills vigentes v1.1
+# Skills vigentes v2.0
 
-- [manufacturer-research](manufacturer-research/SKILL.md): una búsqueda consolidada por producto/variante; identificadores, atributos, descripción factual e imágenes.
-- [verify-product-info](verify-product-info/SKILL.md): revisión puntual opcional de conflictos, dudas o muestra solicitada.
+- [manufacturer-research](manufacturer-research/SKILL.md): investigador.
+- [verify-product-info](verify-product-info/SKILL.md): verificador puntual opcional.
+- [official-images](official-images/SKILL.md): referencia de medios para el mismo investigador, no otro agente.
 
-Las otras Skills conservadas del diseño v1.0 son referencias históricas, **no etapas ni roles activos**. No invocarlas automáticamente. Leer AGENTS.md y docs/INVESTIGACION_LIGERA_V1.1.md.
+Las demás Skills son referencias históricas o de dominio; no ejecutar en cadena. Leer [AGENTS.md](../AGENTS.md) y [flujo SQL](../docs/INVESTIGACION_SQL_DIRECTA_V2.0.md).

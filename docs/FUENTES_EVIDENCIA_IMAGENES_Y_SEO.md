@@ -1,5 +1,7 @@
 # Fuentes, evidencia, imágenes y contenido
 
+> Flujo v2.0: [investigar y persistir en SQL](INVESTIGACION_SQL_DIRECTA_V2.0.md) y [fuentes masivas](FUENTES_MASIVAS_MULTIMARCA.md). Las reglas de esta página son controles de calidad; no ordenan publicar ni generar un archivo por producto.
+
 ## 1. Evidencia por campo
 
 Una fuente asociada a un producto no significa que todos sus campos estén verificados. Registrar por cada atributo:

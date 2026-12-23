@@ -1,30 +1,19 @@
-# Instrucciones vigentes — investigación S-TECH v1.1
+# S-TECH — Investigación directa a SQL v2.0 (23/12/2026)
 
-Leer docs/INVESTIGACION_LIGERA_V1.1.md, agents/manifest.json y la Skill asignada. Esta versión sustituye el flujo de nueve roles anterior. El resto de documentos se conserva como referencia, no como trabajo adicional.
+**Objetivo único:** encontrar información precisa de productos y sus imágenes, validarla y dejarla guardada en el catálogo técnico SQL existente. No producir informes, carpetas o JSON por producto como entregable habitual.
 
-1. Investigar exclusivamente los productos solicitados, usando el Excel STECH_Marcas_Activas_Fuentes.xlsx como índice inicial por marca. No rastrear todo el catálogo por iniciativa propia.
-2. Un investigador por variante exacta obtiene en la misma sesión PN, EAN/UPC/GTIN, modelo, atributos técnicos, descripción factual e imágenes oficiales disponibles. No separar estas tareas entre varios investigadores.
-3. Un verificador adicional es opcional: solo revisar los campos dudosos, conflictos, imágenes ambiguas o muestras de control solicitadas. Leer primero el resultado y la evidencia existente. No repetir la búsqueda completa.
-4. Reutilizar evidencia y recursos previamente confirmados de la misma variante. No investigar de nuevo por cada distribuidor ni por cambios de stock o precio.
-5. Buscar PN exacto primero. Conservar sufijos, revisión, región, color, capacidad y presentación. Un modelo base o alias de marca solo sirve como pista.
-6. El Excel tiene rutas candidatas y oficiales; confirmar el dominio y modelo concreto. Una búsqueda de Google o distribuidor no es fuente oficial del fabricante. No salir de las fuentes del Excel salvo solicitud expresa o enlace oficial del propio fabricante que sea continuación documentada de una ruta autorizada.
-7. No inventar EAN/UPC/GTIN ni derivarlos del PN. Validar checksum y preservar ceros iniciales. Si no existe evidencia, null y motivo. No inferir atributos de otra variante.
-8. Imágenes: fabricante oficial, modelo/variante exactos; registrar URL de página y URL de recurso, vista y evidencia. No marketplace ni render inventado. Preparar WebP máximo 1200x1200 solo si el sistema solicita archivos. No descargar repetidamente.
-9. Conservar fuente por campo, fecha y estado. Excluir PII, formularios, texto de interfaz, precio y stock de las especificaciones.
-10. Entregar un único resultado consolidado conforme a schemas/product-research.schema.json. No escribir en DB, web, ERP ni publicación; no cambiar identidad o vínculos comerciales.
-11. No ejecutar otros agentes o Skills como paso obligatorio. Ante falta de información, devolver parcial y motivo; no repetir indefinidamente. No asumir que la ausencia de datos equivale a equivalencia.
+Leer [flujo vigente](docs/INVESTIGACION_SQL_DIRECTA_V2.0.md), [fuentes masivas](docs/FUENTES_MASIVAS_MULTIMARCA.md) y la Skill asignada. v2.0 prevalece sobre instrucciones de investigación/staging anteriores; los esquemas, contratos y pruebas anteriores se conservan para compatibilidad.
 
-## Enrutamiento vigente v1.2
-El sistema orquestador (no un agente extra) aplica docs/ORQUESTACION_V1.2.md y orchestration/reference.mjs. Solo el maestro/variante confirmado por el sistema permite compartir investigación entre proveedores. El Excel agrupa etiquetas de búsqueda, no prueba equivalencia comercial. Verificador devuelve schemas/verification-patch.schema.json, nunca una segunda ficha. No se activa por un dato simplemente ausente. No tocar stock/precio.
+1. El sistema asigna PN exactos, campos faltantes y reservas. Priorizar stock positivo reciente; excluir promociones y bundles de proveedor. No investigar fuera del lote.
+2. Consultar SQL/banco local y evidencia ya capturada antes de internet. Agrupar por marca y familia; extraer una tabla, catálogo, Excel o PDF una vez y cruzarlo con todos los PN asignados. Usar IA para excepciones, no para repetir extracción.
+3. Confirmar marca + PN completo + variante/región/revisión. No adivinar códigos ni URL. Validar GTIN como texto preservando ceros; desconocido no es cero.
+4. Extraer solo lo que falta: atributos P0 aplicables, identificadores, descripción factual breve e imágenes oficiales exactas si solicitadas. Mantener valor original, código canónico, unidad, estado y fuente por campo. Distinguir REPORTED, VERIFIED y CONFLICT.
+5. Las imágenes siguen el mismo flujo: reutilizar banco, encontrar originales oficiales y asociar por PN/variante, validar hash, dimensiones, formato, permisos y vista; registrar metadatos y referencia al archivo validado en SQL. No subir a web/R2 ni cambiar almacenamiento sin autorización.
+6. Guardar cada resultado válido mediante el consumidor técnico autorizado existente, por transacción y revisión. SQL es la fuente persistente; JSON solo si el contrato técnico del runtime lo exige como transporte temporal o recuperación ante fallo. No duplicar entregables ni mantener un segundo catálogo.
+7. El investigador no obtiene credenciales de escritura ni ejecuta SQL arbitrario. El consumidor valida y escribe solo tablas técnicas y campos permitidos. Si no hay consumidor habilitado, usar el contrato legacy compatible, registrar pendiente y no afirmar insertado.
+8. No tocar DB_ST, stock, costo, precios, ofertas, identidad comercial, ERP, esquema productivo, publicación ni archivos existentes. No exponer secretos ni información interna.
+9. Un investigador por variante; verificador opcional solo para conflicto crítico. Guardar parciales útiles sin repetir búsquedas. Respetar límites y licencias.
 
-## Contrato SQL y Orca v1.3 (obligatorio)
-Leer docs/CONTRATO_SQL_ORCA_V1.3.md antes de aceptar tareas. Orca recibe solo tareas JSON sanitizadas preparadas por el sistema SQL; no consultar directamente BD ni decidir elegibilidad. Investigar campos pendientes con evidencia existente y Excel autorizado. Entregar a staging local, sin escritura SQL, publicación ni cambios comerciales. El sistema valida y fusiona por variante/revisión. No reutilizar cola SEO de publicación.
+**Resultado al usuario:** PN procesados, atributos e imágenes efectivamente insertados/actualizados, reutilizados, rechazados o pendientes, conflictos y motivo. Verificar SQL después de guardar; no contar candidatos como inserciones.
 
-## Método de extracción Lenovo
-Para Lenovo, leer docs/METODOS_EXTRACCION_LENOVO_PSREF.md. El sistema consulta banco local primero y entrega datos existentes al agente; PSREF MTM/Excel por familia y galería oficial solo para campos faltantes. No repetir capturas ni descargar duplicados. Conservar parciales para reanudación; no homologar bundles o fotos sin evidencia.
-
-## Extracción por lotes y variantes regionales v1.4
-Leer docs/EXTRACCION_POR_FAMILIA_Y_VARIANTES.md. Agrupar por familia y reutilizar fuentes, atributos comunes demostrados e imágenes por hash; conservar PN y GTIN regionales exactos. El alcance de evidencia manda, no el parecido. Guardar cada parcial y continuar; una falla individual no detiene el lote.
-
-## Elegibilidad y catálogo técnico v1.5 (obligatorio)
-Leer docs/ELEGIBILIDAD_CATALOGO_TECNICO_V1.5.md antes de preparar, aceptar, investigar, consolidar o consumir tareas técnicas. El sistema excluye promociones, combos de distribuidor y `_BUNDLE`, incluido Ingram, sin borrar histórico ni ofertas normales del mismo maestro. Priorizar stock positivo reciente y recuperar solo atributos pendientes de perfiles maestros V3. No confundir REPORTED con VERIFIED, MISSING con cero, ni perfil definido con ficha completa. Los agentes no deciden elegibilidad ni escriben SQL. No autoriza promoción a producción.
+Normas de elegibilidad [v1.5](docs/ELEGIBILIDAD_CATALOGO_TECNICO_V1.5.md), identidad y privacidad siguen vigentes. Esta actualización documental no activa servicios, cambia permisos ni autoriza una migración/publicación.

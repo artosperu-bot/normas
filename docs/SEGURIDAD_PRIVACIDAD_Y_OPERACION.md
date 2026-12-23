@@ -10,10 +10,10 @@ Cada agente recibe solo:
 
 Ninguna Skill requiere credenciales de distribuidores, ERP o tienda para clasificar un producto. No copiar secretos a prompts, logs, JSON de salida ni GitHub.
 
-## 2. Prohibición de escritura
+## 2. Escritura técnica delimitada (v2.0)
 
-En el estado actual:
-- no INSERT/UPDATE/DELETE en DB_DISTRIBUIDORES;
+Solo el consumidor técnico existente con autorización y alcance comprobados puede guardar atributos/medios en SQL conforme al [flujo v2.0](INVESTIGACION_SQL_DIRECTA_V2.0.md). El agente no recibe credenciales de escritura. Se prohíbe:
+- INSERT/UPDATE/DELETE arbitrarios o ajenos al consumidor técnico autorizado;
 - no DDL;
 - no alterar archivos de configuración de producción;
 - no cambiar precio, stock ni promociones;
@@ -21,7 +21,7 @@ En el estado actual:
 - no modificar ERP;
 - no llamar proveedores desde Laravel.
 
-El modo de ejecución debe declarar dry_run=true y writes_performed=false.
+El resultado debe declarar si fue preview o escritura autorizada, y verificar los conteos reales. Los payloads legacy de agentes conservan writes_performed=false porque solo el consumidor escribe.
 
 ## 3. Protección de datos
 
